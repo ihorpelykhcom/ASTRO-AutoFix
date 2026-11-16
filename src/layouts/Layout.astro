@@ -1,7 +1,9 @@
 ---
+import 'sonner/dist/styles.css';
 import '../styles/global.css';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import { ToastProvider } from '../components/ui/ToastProvider';
 
 const {
 	title = 'Автосервіс у Львові — якісний ремонт авто з гарантією',
@@ -67,7 +69,8 @@ const {
 			}
 		</script>
 	</head>
-	<body class="min-h-screen font-sans antialiased [min-width:320px] [overflow-x:clip] [-webkit-font-smoothing:antialiased] [&[hidden]]:[display:none!important] !bg-transparent [color:var(--text-title,#f4f3ef)] [font:16px/1.65_var(--font)] [letter-spacing:-0.01em] [@media(prefers-reduced-motion:reduce)]:[&_*]:[transition:none!important] [@media(prefers-reduced-motion:reduce)]:[&_*]:[animation:none!important] [@media(prefers-reduced-motion:reduce)]:[&_*:before]:[transition:none!important] [@media(prefers-reduced-motion:reduce)]:[&_*:before]:[animation:none!important] [@media(prefers-reduced-motion:reduce)]:[&_*:after]:[transition:none!important] [@media(prefers-reduced-motion:reduce)]:[&_*:after]:[animation:none!important] [@media(max-width:640px)]:[&_.header-inner]:[height:50px] [@media(max-width:640px)]:[&_.header-inner]:[gap:6px] [@media(max-width:640px)]:[&_.header-inner]:[padding-inline:10px] [@media(max-width:640px)]:[&_.brand-mark]:[width:24px] [@media(max-width:640px)]:[&_.brand-mark]:[height:24px] [@media(max-width:640px)]:[&_.header-book]:[min-height:32px!important] [@media(max-width:640px)]:[&_.header-book]:[padding:5px_9px!important] [@media(max-width:640px)]:[&_.header-book]:[border-radius:8px!important] [position:relative] [isolation:isolate] [&::before]:[content:''] [&::before]:[position:fixed] [&::before]:[inset:-12px] [&::before]:[z-index:0] [&::before]:[background-image:linear-gradient(var(--page-wash),_var(--page-wash)),_var(--page-background-image)] [&::before]:[background-position:center] [&::before]:[background-size:cover] [&::before]:[filter:blur(8px)] [&::before]:[transform:scale(1.02)] [&::before]:[pointer-events:none] [&_>_main]:[position:relative] [&_>_main]:[z-index:1] [&_>_footer]:[position:relative] [&_>_footer]:[z-index:1] [&_.services-page]:!bg-transparent [&_.landing-page]:!bg-transparent [&_.home-page]:!bg-transparent [&>main]:[width:100%] [@media(max-width:640px)]:[&>main]:[min-width:0]">
+	<body class="min-h-screen font-sans antialiased [min-width:320px] [overflow-x:clip] [-webkit-font-smoothing:antialiased] [&[hidden]]:[display:none!important] !bg-transparent [color:var(--text-title,#f4f3ef)] [font:16px/1.65_var(--font)] [letter-spacing:-0.01em] [@media(max-width:640px)]:[&_.header-inner]:[height:54px] [@media(max-width:640px)]:[&_.header-inner]:[gap:8px] [@media(max-width:640px)]:[&_.header-inner]:[padding-inline:12px] [@media(max-width:640px)]:[&_.brand-mark]:[width:26px] [@media(max-width:640px)]:[&_.brand-mark]:[height:26px] [position:relative] [isolation:isolate] [&::before]:[content:''] [&::before]:[position:fixed] [&::before]:[inset:-12px] [&::before]:[z-index:0] [&::before]:[background-image:linear-gradient(var(--page-wash),_var(--page-wash)),_var(--page-background-image)] [&::before]:[background-position:center] [&::before]:[background-size:cover] [&::before]:[filter:blur(8px)] [&::before]:[transform:scale(1.02)] [&::before]:[pointer-events:none] [&_>_main]:[position:relative] [&_>_main]:[z-index:1] [&_>_footer]:[position:relative] [&_>_footer]:[z-index:1] [&_.services-page]:!bg-transparent [&_.landing-page]:!bg-transparent [&_.home-page]:!bg-transparent [&>main]:[width:100%] [@media(max-width:640px)]:[&>main]:[min-width:0]">
+		<ToastProvider client:load />
 		<Header />
 		<main>
 			<slot />

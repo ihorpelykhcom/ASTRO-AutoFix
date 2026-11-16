@@ -35,7 +35,11 @@ const { service, compact = false } = Astro.props;
 		)}
 		<div class="card-bottom mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-3 text-sm text-white/60 [margin-top:auto] [padding-top:13px] [border-top:1px_solid_var(--line)] [color:var(--muted)] [&_strong]:[color:#f4f3ef] [&_strong]:[font-weight:700]">
 			<span>
-				від <strong class="font-bold text-white">{service.price.toLocaleString('uk-UA')}</strong> ₴
+				від{' '}
+				<strong class="tabular-nums font-bold text-white">
+					{service.price.toLocaleString('uk-UA')}
+				</strong>{' '}
+				₴
 			</span>
 			<span class="circle-arrow grid h-8 w-8 place-items-center rounded-full border border-white/20 text-white transition group-hover:border-[#f44336] group-hover:bg-[#f44336] group-hover:text-black [border:1px_solid_#414647] [background:transparent] [color:#f4f3ef]">
 				<ArrowRight size={17} />

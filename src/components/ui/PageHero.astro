@@ -70,13 +70,7 @@ const {
 				{intro}
 			</p>
 		)}
-		<div
-			class:list={[
-				'catalog-actions flex flex-wrap gap-3',
-				styledActions &&
-					'[&>_:first-child]:[border:1px_solid_#f44336] [&>_:first-child]:[background:#f44336] [&>_:first-child]:[color:#151515] [&>_:first-child:hover]:[border-color:#ff6258] [&>_:first-child:hover]:[background:#ff6258] [&>_:nth-child(2)]:[border:1px_solid_rgb(255_255_255_/_45%)] [&>_:nth-child(2)]:[background:rgb(255_255_255_/_3%)] [&>_:nth-child(2)]:[color:#f4f3ef] [&>_:nth-child(2):hover]:[border-color:#f44336] [&>_:nth-child(2):hover]:[background:rgb(255_255_255_/_7%)]',
-			]}
-		>
+		<div class="catalog-actions flex flex-wrap gap-3">
 			<slot />
 		</div>
 	</div>

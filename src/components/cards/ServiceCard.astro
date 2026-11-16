@@ -49,9 +49,10 @@ const { service, variant = 'catalog', class: className, ...rest } = Astro.props;
 	<div class="flex flex-1 flex-col p-5">
 		<h3
 			class:list={[
-				'font-bold leading-snug text-white transition-colors group-hover:text-[#f44336]',
+				'line-clamp-2 font-bold leading-snug text-white transition-colors group-hover:text-[#f44336]',
 				variant === 'popular' ? 'mb-3 text-sm' : 'mb-2 text-base',
 			]}
+			title={service.title}
 		>
 			{service.title}
 		</h3>
@@ -67,12 +68,14 @@ const { service, variant = 'catalog', class: className, ...rest } = Astro.props;
 			{variant === 'popular' ? (
 				<span class="text-[#b3b8b2]">
 					Від{' '}
-					<strong class="font-bold text-white transition-colors group-hover:text-[#f44336]">
+					<strong class="tabular-nums font-bold text-white transition-colors group-hover:text-[#f44336]">
 						{service.price.toLocaleString('uk-UA')} ₴
 					</strong>
 				</span>
 			) : (
-				<span class="font-bold text-[#f44336]">від {service.price} ₴</span>
+				<span class="tabular-nums font-bold text-[#f44336]">
+					від {service.price.toLocaleString('uk-UA')} ₴
+				</span>
 			)}
 			{variant === 'popular' ? (
 				<span class="flex size-7 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition-colors group-hover:border-[#f44336] group-hover:bg-[#f44336] group-hover:text-black">

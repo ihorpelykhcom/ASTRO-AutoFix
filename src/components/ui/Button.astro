@@ -1,7 +1,7 @@
 ---
 /**
  * Єдина кнопка сайту. Рендерить <a> при переданому href, інакше <button>.
- * Класи .button / .button.outline збережені для світлої теми (селектори в Layout).
+ * Підтримує тактильний відгук (active:scale-[0.97]) та доступний hit target.
  */
 interface Props {
 	variant?: 'primary' | 'outline' | 'soft';
@@ -22,20 +22,20 @@ const {
 } = Astro.props;
 
 const base =
-	'button inline-flex cursor-pointer items-center justify-center whitespace-normal rounded-lg border font-bold transition duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]';
+	'button inline-flex min-h-[44px] cursor-pointer select-none items-center justify-center whitespace-normal rounded-xl border font-bold transition duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]';
 
 const variants = {
 	primary:
-		'gap-3 border-[#f44336] bg-[#f44336] px-5 py-3 text-sm leading-relaxed text-[#170f0f] hover:border-[#ff5252] hover:bg-[#ff5252]',
+		'gap-2.5 border-[#f44336] bg-[#f44336] px-5 py-2.5 text-sm leading-normal text-[#170f0f] shadow-sm hover:border-[#ff5252] hover:bg-[#ff5252]',
 	outline:
-		'gap-3 border-[#505650] bg-transparent px-5 py-3 text-sm leading-relaxed text-[#f4f3ef] hover:border-[#f44336] hover:bg-white/5 hover:text-white',
-	soft: 'min-h-12 gap-3 rounded-lg border-white/40 bg-white/[0.03] px-5 py-3 text-sm font-semibold leading-none text-white hover:border-[#f44336] hover:bg-white/[0.07]',
+		'gap-2.5 border-white/25 bg-white/[0.03] px-5 py-2.5 text-sm leading-normal text-[#f4f3ef] hover:border-[#f44336] hover:bg-white/[0.08] hover:text-white',
+	soft: 'gap-2.5 rounded-xl border-white/20 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold leading-normal text-white hover:border-[#f44336] hover:bg-white/[0.08]',
 };
 
 const classes = [
 	base,
 	variants[variant],
-	variant !== 'soft' && size === 'sm' ? 'gap-2 px-4 py-2.5' : '',
+	variant !== 'soft' && size === 'sm' ? '!min-h-[38px] gap-2 px-3.5 py-1.5 text-xs' : '',
 	className,
 ]
 	.filter(Boolean)

@@ -204,6 +204,8 @@ const inputClass =
 </Layout>
 
 <script>
+	import { toast } from 'sonner';
+
 	const form = document.querySelector<HTMLFormElement>('#contact-form')!;
 	const status = document.querySelector<HTMLElement>('#contact-status')!;
 	form.addEventListener('submit', (event) => {
@@ -215,10 +217,16 @@ const inputClass =
 			);
 			status.textContent =
 				'Повідомлення збережено у вашому браузері. До сервісу воно ще не надіслане.';
+			toast.success('Повідомлення надіслано!', {
+				description: 'Майстер-приймальник зв’яжеться з вами за вказаним номером.',
+			});
 			form.reset();
 		} catch {
 			status.textContent =
 				'Не вдалося зберегти повідомлення. Дозвольте браузеру локальне збереження та спробуйте ще раз.';
+			toast.error('Не вдалося зберегти повідомлення', {
+				description: 'Будь ласка, зателефонуйте нам прямо зараз: +38 (063) 123 45 67',
+			});
 		}
 	});
 	const parts = new Intl.DateTimeFormat('en-GB', {

@@ -213,23 +213,23 @@ const offersPair = [
 <Layout>
 	<div class="services-page landing-page text-[#f4f3ef] [&_h2_span]:[color:#f44336] [padding-bottom:28px]">
 		{/* Головний банер */}
-		<section class="catalog-hero landing-hero relative after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:z-[1] after:h-36 after:bg-gradient-to-b after:from-transparent after:to-[#080b0d] after:content-[''] flex min-h-[100svh] flex-col justify-center overflow-hidden px-0 pb-8 pt-24 [min-height:100vh] [min-height:100svh] [padding-top:85px] [padding-bottom:48px] [&_h1]:[line-height:1.05] [&_h1]:[font-weight:700] [&_h1]:[letter-spacing:-0.045em] [&_h1]:[margin:0_0_26px] [&_p]:[line-height:1.55] [&_p]:[margin-bottom:42px] [&_.catalog-actions]:[gap:30px] [@media(max-width:760px)]:[padding-top:90px] [@media(max-width:760px)]:[&_h1_br]:[display:none] [@media(max-width:760px)]:[&_h1]:[max-width:540px] [@media(max-width:480px)]:[&_p]:[margin-bottom:26px] [@media(max-width:480px)]:[&_p_br]:[display:none] [@media(max-width:480px)]:[&_.catalog-actions]:[flex-wrap:wrap]">
+		<section class="catalog-hero landing-hero relative after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:z-[1] after:h-36 after:bg-gradient-to-b after:from-transparent after:to-[#080b0d] after:content-[‘’] flex min-h-[100svh] flex-col justify-center overflow-hidden px-0 pb-8 pt-24 sm:pt-28 [&_h1]:line-clamp-none [&_p]:leading-relaxed [@media(max-width:760px)]:[&_h1_br]:hidden [@media(max-width:760px)]:[&_h1]:max-w-xl [@media(max-width:480px)]:[&_p_br]:hidden">
 			<img
-				class="absolute inset-0 h-full w-full object-cover object-[62%_center] brightness-50 [display:block] [width:100%] [object-fit:cover]"
+				class="absolute inset-0 h-full w-full object-cover object-[62%_center] brightness-50 block"
 				src="/images/hero.jpg"
 				alt="Автомобіль у майстерні AutoFix"
 				fetchpriority="high"
 			/>
-			<div class="container catalog-hero-copy relative z-10 mx-auto my-auto w-full max-w-[1320px] px-4 py-10 sm:px-6 lg:px-8">
-				<h1 class="mb-5 max-w-3xl text-2xl font-bold leading-[1.05] tracking-[-0.06em] [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08] [text-wrap:balance] [&_span]:[color:var(--red)]">
+			<div class="container catalog-hero-copy relative z-10 mx-auto my-auto w-full max-w-[1320px] px-4 py-8 sm:px-6 lg:px-8">
+				<h1 class="mb-6 max-w-3xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl [&_span]:text-[#f44336]">
 					Чесний автосервіс
 					<br class="hidden sm:block" /> <span>у Львові</span> з гарантією 12 міс.
 				</h1>
-				<p class="mb-7 max-w-xl text-sm leading-6 text-white/80 sm:text-base [color:#b3b8b2]">
+				<p class="mb-8 max-w-xl text-base leading-relaxed text-[#b3b8b2] sm:text-lg">
 					Повний цикл обслуговування авто без нав’язаних послуг. Погоджуємо кошторис до початку
 					робіт, надсилаємо фотозвіт у Telegram/Viber і відповідаємо за результат.
 				</p>
-				<div class="catalog-actions flex flex-wrap gap-3">
+				<div class="catalog-actions flex flex-wrap gap-4">
 					<Button href="/booking/">
 						<CalendarDays size={19} />
 						Записатись на сервіс <ArrowRight size={17} />

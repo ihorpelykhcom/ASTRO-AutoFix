@@ -15,13 +15,20 @@ interface Props {
 
 const { name, text, initials, variant = 'avatar', hidden, class: className, ...rest } = Astro.props;
 
-const computedInitials =
-	initials ??
-	name
-		.split(' ')
-		.slice(0, 2)
-		.map((word) => word[0])
-		.join('');
+function getInitials(str: string): string {
+	if (!str) return 'AF';
+	const words = str.trim().split(/\s+/).filter(Boolean);
+	if (words.length === 0) return 'AF';
+	if (words.length === 1) {
+		const first = Array.from(words[0])[0] || 'A';
+		return first.toUpperCase();
+	}
+	const first = Array.from(words[0])[0] || '';
+	const second = Array.from(words[1])[0] || '';
+	return (first + second).toUpperCase();
+}
+
+const computedInitials = initials ?? getInitials(name);
 ---
 
 {variant === 'avatar' ? (
@@ -34,11 +41,13 @@ const computedInitials =
 	>
 		<div>
 			<div class="mb-4 flex items-center gap-3">
-				<span class="flex size-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#171b1d] text-sm font-bold text-white">
+				<span class="flex size-11 shrink-0 select-none items-center justify-center rounded-full border border-white/15 bg-[#171b1d] text-sm font-bold text-white">
 					{computedInitials}
 				</span>
 				<div class="min-w-0 flex-1">
-					<h3 class="truncate text-sm font-bold leading-snug text-white">{name}</h3>
+					<h3 class="truncate text-sm font-bold leading-snug text-white" title={name}>
+						{name}
+					</h3>
 					<span
 						class="mt-1 block text-sm leading-none tracking-widest text-[#f44336]"
 						aria-label="5 із 5 зірок"
@@ -71,7 +80,10 @@ const computedInitials =
 			“{text}”
 		</blockquote>
 		<footer class="mt-auto border-t border-white/10 pt-4">
-			<h3 class="m-0 text-sm font-semibold tracking-tight text-[#f4f3ef] [font-weight:600]">
+			<h3
+				class="m-0 text-sm font-semibold tracking-tight text-[#f4f3ef] [font-weight:600]"
+				title={name}
+			>
 				{name}
 			</h3>
 		</footer>

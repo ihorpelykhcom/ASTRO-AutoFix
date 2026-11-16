@@ -9,21 +9,25 @@
 	--color-autofix-highlight: #ff5252;
 	--font-sans: 'Barlow', 'Arial', sans-serif;
 
-	/* Єдина типографічна шкала: лише три розміри на всьому сайті */
-	--text-sm: 1rem; /* 16px — навігація, підписи, кнопки, метадані */
+	/* Типографічна шкала з гармонійними кроками */
+	--text-xs: 0.8125rem; /* 13px */
+	--text-xs--line-height: 1.4;
+	--text-sm: 0.9375rem; /* 15px */
 	--text-sm--line-height: 1.5;
-	--text-base: 1.25rem; /* 20px — основний текст, картки, h3 */
-	--text-base--line-height: 1.5;
-	--text-2xl: 2rem; /* 32px — великі заголовки h1/h2 */
+	--text-base: 1.0625rem; /* 17px */
+	--text-base--line-height: 1.55;
+	--text-lg: 1.25rem; /* 20px */
+	--text-lg--line-height: 1.4;
+	--text-xl: 1.5rem; /* 24px */
+	--text-xl--line-height: 1.3;
+	--text-2xl: 2rem; /* 32px */
 	--text-2xl--line-height: 1.15;
-
-	/* Псевдоніми: будь-який інший утиліт-розмір зводиться до одного з трьох */
-	--text-xs: 1rem;
-	--text-lg: 1.25rem;
-	--text-xl: 1.25rem;
-	--text-3xl: 2rem;
-	--text-4xl: 2rem;
-	--text-5xl: 2rem;
+	--text-3xl: 2.5rem; /* 40px */
+	--text-3xl--line-height: 1.1;
+	--text-4xl: 3rem; /* 48px */
+	--text-4xl--line-height: 1.05;
+	--text-5xl: 3.5rem; /* 56px */
+	--text-5xl--line-height: 1.05;
 }
 
 @layer base {
@@ -31,7 +35,7 @@
 		--bg-site: #080b0d;
 		--bg-card: #111618;
 		--bg-subtle: #171b1d;
-		--bg-header: rgba(10, 14, 16, 0.9);
+		--bg-header: rgba(10, 14, 16, 0.85);
 		--border-card: rgba(255, 255, 255, 0.1);
 		--border-subtle: rgba(255, 255, 255, 0.05);
 		--text-title: #f4f3ef;
@@ -45,12 +49,18 @@
 		--page-wash: rgba(5, 8, 10, 0.18);
 		--page-bg-img: url('/images/site-background-dark.webp');
 		--page-background-image: url('/images/site-background-dark.webp');
+
+		/* Design Engineering Motion Tokens */
+		--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+		--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+		--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
 		color-scheme: dark;
 	}
 
 	h1,
 	h2 {
-		font-size: var(--text-2xl);
+		letter-spacing: -0.025em;
 		line-height: 1.15;
 	}
 
@@ -58,8 +68,15 @@
 	h4,
 	h5,
 	h6 {
-		font-size: var(--text-base);
+		letter-spacing: -0.015em;
 		line-height: 1.3;
+	}
+
+	/* Табличні цифри для цін, телефонів та дат */
+	.tabular-nums,
+	[data-price],
+	.price-value {
+		font-variant-numeric: tabular-nums;
 	}
 
 	/* Tailwind v4 прибрав cursor:pointer у кнопок — повертаємо для всіх інтерактивних елементів */
@@ -78,7 +95,7 @@
 @keyframes heroFadeUp {
 	from {
 		opacity: 0;
-		transform: translateY(22px);
+		transform: translateY(14px);
 	}
 	to {
 		opacity: 1;
@@ -86,42 +103,30 @@
 	}
 }
 
-@keyframes pulseDot {
-	0%,
-	100% {
-		transform: scale(1);
-		opacity: 1;
-	}
-	50% {
-		transform: scale(1.35);
-		opacity: 0.75;
-	}
-}
-
 @media (prefers-reduced-motion: no-preference) {
-	/* Плавна поява Hero-блоків */
+	/* Плавна поява Hero-блоків за бюджетом UI */
 	.catalog-hero-copy h1,
 	.landing-hero h1 {
-		animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+		animation: heroFadeUp 0.35s var(--ease-out) both;
 	}
 
 	.catalog-hero-copy p,
 	.landing-hero p {
-		animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+		animation: heroFadeUp 0.35s var(--ease-out) 0.06s both;
 	}
 
 	.catalog-hero-copy .catalog-actions,
 	.landing-hero .catalog-actions {
-		animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+		animation: heroFadeUp 0.35s var(--ease-out) 0.12s both;
 	}
 
 	/* Плавна поява секцій при прокручуванні */
 	.reveal-on-scroll {
 		opacity: 0;
-		transform: translateY(20px);
+		transform: translateY(12px);
 		transition:
-			opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-			transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+			opacity 240ms var(--ease-out),
+			transform 240ms var(--ease-out);
 		will-change: opacity, transform;
 	}
 
@@ -130,71 +135,89 @@
 		transform: translateY(0);
 	}
 
-	/* Пульсуючі точки статусу */
-	.status-dot,
-	[class*='rounded-full bg-[#f44336]']:not([class*='p-']):not([class*='size-6']):not(
-			[class*='size-11']
-		):not([class*='size-10']):not([class*='size-9']):not([class*='size-8']):not([class*='size-7']) {
-		animation: pulseDot 2.2s infinite ease-in-out;
-	}
-
-	/* Картки послуг, кейсів та відгуків: плавний підйом і неоновий відблиск */
+	/* Картки: плавний перехід без перевантаження GPU */
 	article,
 	.service-card,
 	.work-card,
 	.contact-box,
 	.pricing-package {
 		transition:
-			transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
-			border-color 0.26s ease,
-			box-shadow 0.26s ease,
-			background-color 0.26s ease !important;
+			transform 200ms var(--ease-out),
+			border-color 200ms ease,
+			box-shadow 200ms ease,
+			background-color 200ms ease !important;
 	}
 
-	article:hover,
-	.service-card:hover,
-	.work-card:hover {
-		box-shadow:
-			0 12px 32px -8px rgba(0, 0, 0, 0.75),
-			0 0 20px -4px rgba(244, 67, 54, 0.2) !important;
+	@media (hover: hover) and (pointer: fine) {
+		article:hover,
+		.service-card:hover,
+		.work-card:hover,
+		.contact-box:hover,
+		.pricing-package:hover {
+			transform: translateY(-2px);
+			box-shadow:
+				0 12px 28px -6px rgba(0, 0, 0, 0.65),
+				0 0 16px -4px rgba(244, 67, 54, 0.18) !important;
+		}
 	}
 
-	/* Кнопки: плавна мікро-анімація та відгук при кліку */
+	/* Кнопки: плавна мікро-анімація та швидкий тактильний відгук */
 	.button,
 	button[data-book],
 	.header-book {
 		transition:
-			transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-			box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-			background-color 0.2s ease,
-			border-color 0.2s ease !important;
+			transform 140ms var(--ease-out),
+			box-shadow 160ms var(--ease-out),
+			background-color 160ms ease,
+			border-color 160ms ease !important;
 	}
 
-	.button:hover,
-	button[data-book]:hover,
-	.header-book:hover {
-		transform: translateY(-1.5px);
-		box-shadow: 0 8px 24px -4px rgba(244, 67, 54, 0.45);
+	@media (hover: hover) and (pointer: fine) {
+		.button:hover,
+		button[data-book]:hover,
+		.header-book:hover {
+			transform: translateY(-1px);
+			box-shadow: 0 6px 18px -3px rgba(244, 67, 54, 0.35);
+		}
 	}
 
 	.button:active,
 	button[data-book]:active,
 	.header-book:active {
-		transform: translateY(0) scale(0.98);
+		transform: scale(0.97) !important;
 	}
 
 	/* Плавне розкриття акордеона FAQ */
 	details {
 		transition:
-			border-color 0.25s ease,
-			background-color 0.25s ease;
+			border-color 180ms ease,
+			background-color 180ms ease;
 	}
 
 	details summary {
-		transition: color 0.2s ease;
+		transition: color 150ms ease;
 	}
 
-	details p {
-		animation: heroFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	details[open] p {
+		animation: heroFadeUp 200ms var(--ease-out);
+	}
+}
+
+/* Статичний індикатор статусу */
+.status-dot {
+	display: inline-block;
+	size: 8px;
+	border-radius: 9999px;
+	background-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
 	}
 }
