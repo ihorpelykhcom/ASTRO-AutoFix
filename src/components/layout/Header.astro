@@ -37,17 +37,16 @@ const pathname = Astro.url.pathname;
 				</a>
 			))}
 		</nav>
-		<div class="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2.5 lg:gap-3.5">
+		<div class="ml-auto flex shrink-0 items-center gap-2 sm:gap-2.5 lg:gap-3.5">
 			<a
-				class="header-phone inline-flex items-center gap-1.5 text-sm font-semibold text-[#e9e9e4] transition duration-150 hover:text-[#f44336] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336] sm:gap-2"
+				class="header-phone hidden md:inline-flex items-center gap-2 text-sm font-semibold text-[#e9e9e4] transition duration-150 hover:text-[#f44336] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]"
 				href={site.phoneHref}
 				aria-label={`Зателефонувати: ${site.phone}`}
 			>
-				<span class="flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[#f44336] transition duration-150 hover:border-[#f44336]/60 hover:bg-[#f44336]/10 active:scale-[0.97] md:hidden">
-					<Phone size={16} />
+				<span class="text-[#f44336]">
+					<Phone size={19} />
 				</span>
-				<Phone size={19} class="hidden text-[#f44336] md:inline" />
-				<span class="hidden md:inline text-left">
+				<span class="text-left">
 					<span class="block whitespace-nowrap leading-tight">{site.phone}</span>
 					<small class="mt-0.5 block font-normal leading-none text-[#929891]">
 						{site.hoursWeekdays}
