@@ -4,7 +4,7 @@
  * variant="case"   — посилання з бейджем «Дивитись кейс» (головна);
  * variant="work"   — стаття для сітки галереї (фільтрація за даними атрибутами).
  */
-import { ArrowRight, CalendarDays, Car } from 'lucide-react';
+import { CalendarDays, Car } from 'lucide-react';
 
 interface Props {
 	title: string;
@@ -64,8 +64,8 @@ const Wrapper = variant === 'case' ? 'a' : 'article';
 		/>
 		<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--bg-card,#111618)] via-transparent to-transparent" />
 		{variant === 'case' && (
-			<span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-black/60 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur-md transition group-hover:border-[#f44336] group-hover:bg-[#f44336] group-hover:text-black">
-				Дивитись кейс <ArrowRight size={14} />
+			<span class="absolute bottom-3 right-3 inline-flex items-center rounded-lg border border-white/20 bg-black/60 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur-md transition group-hover:border-[#f44336] group-hover:bg-[#f44336] group-hover:text-black">
+				Дивитись кейс
 			</span>
 		)}
 	</div>

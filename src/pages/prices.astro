@@ -5,17 +5,7 @@ import MetricStrip from '../components/ui/MetricStrip.astro';
 import FaqList from '../components/ui/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Button from '../components/ui/Button.astro';
-import {
-	ArrowRight,
-	CalendarDays,
-	Car,
-	Check,
-	Clock,
-	Cog,
-	Phone,
-	ShieldCheck,
-	Wrench,
-} from 'lucide-react';
+import { CalendarDays, Car, Check, Clock, Cog, Phone, ShieldCheck, Wrench } from 'lucide-react';
 import { prices, faq } from '../data';
 
 const categories = Object.entries(prices);
@@ -89,7 +79,7 @@ const packages = [
 			</Fragment>
 			<Button data-book>
 				<CalendarDays size={19} />
-				Записатись на сервіс <ArrowRight size={17} />
+				Записатись на сервіс
 			</Button>
 		</PageHero>
 
@@ -173,7 +163,7 @@ const packages = [
 							</div>
 							<Button data-book data-service="Потрібна консультація" class="w-full">
 								<Phone size={16} />
-								Зв’язатися <ArrowRight size={15} />
+								Зв’язатися
 							</Button>
 						</aside>
 					</div>
@@ -205,7 +195,7 @@ const packages = [
 												data-service={category}
 												class="whitespace-nowrap border-[#f44336]/40 bg-[#f44336]/10 font-semibold text-white hover:bg-[#f44336] hover:text-black"
 											>
-												Записатись <ArrowRight size={13} class="hidden sm:inline" />
+												Записатись
 											</Button>
 										</td>
 									</tr>
@@ -249,8 +239,8 @@ const packages = [
 					<p class="mb-4 text-sm leading-relaxed text-[#b3b8b2]">{text}</p>
 					<div class="mt-auto flex w-full items-center justify-between gap-3 border-t border-white/10 pt-3">
 						<span class="text-sm font-bold text-[#f44336]">від {price} ₴</span>
-						<span class="text-white/60 transition group-hover:translate-x-1 group-hover:text-[#f44336]">
-							<ArrowRight size={16} />
+						<span class="text-xs font-semibold text-white/60 transition group-hover:text-white">
+							Детальніше
 						</span>
 					</div>
 				</button>

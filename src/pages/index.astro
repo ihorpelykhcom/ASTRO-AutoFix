@@ -14,7 +14,6 @@ import TeamCard from '../components/cards/TeamCard.astro';
 import FaqList from '../components/ui/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
 import {
-	ArrowRight,
 	CalendarDays,
 	Car,
 	Check,
@@ -165,7 +164,7 @@ const team = [
 		icon: Wrench,
 	},
 	{
-		name: 'Юрій Бойко',
+		name: 'Юлія Бойко',
 		description: 'Автоелектрик-діагност · дилерські сканери, ендоскопія, CAN-шини',
 		image: 'team-diagnostic',
 		icon: Cog,
@@ -233,7 +232,7 @@ const offersPair = [
 				<div class="catalog-actions flex flex-wrap gap-4">
 					<Button href="/booking/">
 						<CalendarDays size={19} />
-						Записатись на сервіс <ArrowRight size={17} />
+						Записатись на сервіс
 					</Button>
 					<Button variant="outline" href="/prices/">
 						<Wrench size={20} />
@@ -331,9 +330,7 @@ const offersPair = [
 							</li>
 						))}
 					</ul>
-					<Button href="/about/">
-						Дізнатися більше про сервіс <ArrowRight size={17} />
-					</Button>
+					<Button href="/about/">Дізнатися більше про сервіс</Button>
 				</div>
 				<div class="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#111618] sm:aspect-[4/3]">
 					<img
@@ -372,7 +369,7 @@ const offersPair = [
 				<div class="relative z-10 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
 					<Button href="/booking/">
 						<CalendarDays size={18} />
-						Записатись на сервіс <ArrowRight size={17} />
+						Записатись на сервіс
 					</Button>
 					<Button variant="outline" href="/contacts/">
 						Зв’язатись з нами
@@ -418,7 +415,7 @@ const offersPair = [
 					</p>
 					<Button href="/booking/?service=Технічне обслуговування">
 						<CalendarDays size={17} />
-						Записатись на ТО <ArrowRight size={16} />
+						Записатись на ТО
 					</Button>
 				</div>
 				<span class="absolute right-4 top-4 inline-flex size-16 rotate-3 flex-col items-center justify-center bg-[#f44336] text-center text-[#111] shadow-lg shadow-[#f44336]/30 [clip-path:polygon(100%_50%,89.6%_60.6%,93.3%_75%,79%_79%,75%_93.3%,60.6%_89.6%,50%_100%,39.4%_89.6%,25%_93.3%,21%_79%,6.7%_75%,10.4%_60.6%,0%_50%,10.4%_39.4%,6.7%_25%,21%_21%,25%_6.7%,39.4%_10.4%,50%_0%,60.6%_10.4%,75%_6.7%,79%_21%,93.3%_25%,89.6%_39.4%)] sm:right-6 sm:top-6 sm:size-20">
@@ -444,7 +441,7 @@ const offersPair = [
 								size="sm"
 								href={'/booking/?service=' + encodeURIComponent(service)}
 							>
-								Записатись <ArrowRight size={15} />
+								Записатись
 							</Button>
 						</div>
 					</article>
@@ -521,7 +518,7 @@ const offersPair = [
 						</div>
 						<Button href="/booking/" class="w-full rounded-xl px-5 py-3.5">
 							<CalendarDays size={18} />
-							Записатись на зручний час <ArrowRight size={17} />
+							Записатись на зручний час
 						</Button>
 					</div>
 				</div>

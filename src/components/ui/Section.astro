@@ -4,7 +4,6 @@
  * Заголовок передається слотом "title" (щоб можна було вставити акцентний <span>).
  */
 import Button from './Button.astro';
-import { ArrowRight } from 'lucide-react';
 
 interface Props {
 	class?: string;
@@ -31,7 +30,7 @@ const hasTitle = Astro.slots.has('title');
 			</h2>
 			{link && (
 				<Button variant="outline" href={link.href}>
-					{link.label} <ArrowRight size={17} />
+					{link.label}
 				</Button>
 			)}
 		</div>

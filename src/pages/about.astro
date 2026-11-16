@@ -5,7 +5,6 @@ import MetricStrip from '../components/ui/MetricStrip.astro';
 import Button from '../components/ui/Button.astro';
 import TeamCard from '../components/cards/TeamCard.astro';
 import {
-	ArrowRight,
 	CalendarDays,
 	Car,
 	Check,
@@ -63,7 +62,7 @@ const team = [
 		icon: Wrench,
 	},
 	{
-		name: 'Юрій Бойко',
+		name: 'Юлія Бойко',
 		description:
 			'Автоелектрик-діагност · дилерські сканери, ендоскопія двигунів, ремонт складних CAN-мереж',
 		image: 'team-diagnostic',
@@ -96,7 +95,7 @@ const guarantees = [
 			</Fragment>
 			<Button data-book>
 				<CalendarDays size={19} />
-				Записатись на сервіс <ArrowRight size={17} />
+				Записатись на сервіс
 			</Button>
 			<Button variant="outline" href="#our-story">
 				<Play size={17} />
@@ -129,7 +128,7 @@ const guarantees = [
 					як братися за ремонт.
 				</p>
 				<Button variant="soft" href="#our-values">
-					Принципи нашої роботи <ArrowRight size={17} class="text-[#f44336]" />
+					Принципи нашої роботи
 				</Button>
 			</div>
 			<div class="about-story-visual relative h-64 overflow-hidden rounded-2xl border border-white/10 sm:h-80 md:h-[420px]">
@@ -171,7 +170,7 @@ const guarantees = [
 					Наша <span>команда</span>
 				</h2>
 				<Button variant="outline" href="/contacts/">
-					Зв’язатися <ArrowRight size={17} />
+					Зв’язатися
 				</Button>
 			</div>
 			<div class="about-team-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
@@ -181,25 +180,26 @@ const guarantees = [
 			</div>
 		</section>
 
-		<section class="container about-guarantees mx-auto grid w-full max-w-[1320px] grid-cols-1 gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 md:items-center md:py-16 lg:px-8">
+		<section class="container about-guarantees mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1fr_1.4fr] md:py-16 lg:px-8">
 			<div>
-				<h2 class="mb-4 text-2xl font-semibold tracking-tight [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08] [text-wrap:balance]">
-					Офіційні <span>гарантії</span> та стандарти
+				<h2 class="mb-4 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+					Офіційні <span class="text-[#f44336]">гарантії</span> та стандарти
 				</h2>
-				<p class="mb-0 max-w-xl text-sm leading-7 text-white/65 [color:#b3b8b2]">
+				<p class="mb-0 max-w-xl text-sm leading-relaxed text-[#b3b8b2]">
 					Кожен ремонт супроводжується офіційним заказ-нарядом, чеком та гарантійним талоном. Ми
 					відкриті до присутності в ремзоні та повної перевірки замінених деталей.
 				</p>
 			</div>
-			<div class="about-guarantee-items grid grid-cols-1 gap-3 sm:grid-cols-3">
+			<div class="about-guarantee-items grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
 				{guarantees.map(({ icon: Icon, title, text }) => (
-					<article class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4">
-						<Icon size={28} class="shrink-0 text-[#f44336]" />
-						<strong class="text-sm font-semibold">
-							{title}
-							<br />
-							{text}
-						</strong>
+					<article class="flex flex-col justify-between gap-3.5 rounded-2xl border border-white/10 bg-[#111618] p-5 transition duration-200 hover:border-[#f44336]/40 hover:-translate-y-0.5">
+						<span class="flex size-11 shrink-0 items-center justify-center rounded-xl border border-[#f44336]/25 bg-[#f44336]/10 text-[#f44336]">
+							<Icon size={20} />
+						</span>
+						<div>
+							<h3 class="text-sm font-bold leading-snug text-white">{title}</h3>
+							<p class="mt-1 text-xs leading-relaxed text-[#b3b8b2]">{text}</p>
+						</div>
 					</article>
 				))}
 			</div>
@@ -218,7 +218,7 @@ const guarantees = [
 				</p>
 				<Button data-book class="w-full md:w-auto">
 					<CalendarDays size={19} />
-					Записатись на сервіс <ArrowRight size={17} />
+					Записатись на сервіс
 				</Button>
 			</div>
 		</section>

@@ -4,17 +4,7 @@ import PageHero from '../components/ui/PageHero.astro';
 import MetricStrip from '../components/ui/MetricStrip.astro';
 import Button from '../components/ui/Button.astro';
 import FeatureCard from '../components/ui/FeatureCard.astro';
-import {
-	ArrowRight,
-	CalendarDays,
-	Car,
-	Check,
-	Clock,
-	Cog,
-	Phone,
-	ShieldCheck,
-	Wrench,
-} from 'lucide-react';
+import { CalendarDays, Car, Check, Clock, Cog, Phone, ShieldCheck, Wrench } from 'lucide-react';
 import { services } from '../data';
 
 const metrics = [
@@ -103,7 +93,7 @@ const fieldsClass =
 			</Fragment>
 			<Button href="#booking-wizard">
 				<CalendarDays size={19} />
-				Обрати дату й час <ArrowRight size={17} />
+				Обрати дату й час
 			</Button>
 			<Button variant="outline" href="#booking-how">
 				Як відбувається візит?
@@ -300,10 +290,10 @@ const fieldsClass =
 
 					<div class="booking-navigation mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4 [&_button:disabled]:[cursor:default] [&_button:disabled]:[opacity:0.35]">
 						<Button variant="outline" type="button" id="booking-back">
-							← Назад
+							Назад
 						</Button>
 						<Button type="button" id="booking-next">
-							Далі <ArrowRight size={18} />
+							Далі
 						</Button>
 					</div>
 					<p id="booking-storage-error" class="booking-error text-[#ff5252]" hidden>
@@ -317,7 +307,7 @@ const fieldsClass =
 							підтвердження часу візиту.
 						</p>
 						<Button href="/" class="mt-4">
-							Повернутися на головну <ArrowRight size={17} />
+							Повернутися на головну
 						</Button>
 					</div>
 				</form>
@@ -438,7 +428,7 @@ const fieldsClass =
 			else item.removeAttribute('aria-current');
 		});
 		back.disabled = step === 0;
-		next.textContent = step === 3 ? 'Зберегти запит →' : 'Далі →';
+		next.textContent = step === 3 ? 'Зберегти запит' : 'Далі';
 		steps[step].querySelector<HTMLElement>('input,select')?.focus();
 	}
 	function advance() {

@@ -3,7 +3,7 @@
  * Шапка сайту: фіксована панель, десктопна навігація, телефон,
  * кнопка запису, мобільне меню з бекдропом і перемикачем іконок.
  */
-import { ArrowRight, Menu, Phone, X } from 'lucide-react';
+import { Menu, Phone, X } from 'lucide-react';
 import Brand from '../ui/Brand.astro';
 import { nav, site } from '../../data';
 
@@ -55,10 +55,10 @@ const pathname = Astro.url.pathname;
 			</a>
 
 			<button
-				class="header-book inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#f44336] bg-[#f44336] px-3 text-xs font-bold text-[#170f0f] shadow-sm transition duration-150 hover:bg-[#ff5252] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336] sm:min-h-[40px] sm:px-3.5 sm:text-sm"
+				class="header-book inline-flex min-h-[38px] shrink-0 items-center justify-center rounded-xl border border-[#f44336] bg-[#f44336] px-3.5 text-xs font-bold text-[#170f0f] shadow-sm transition duration-150 hover:bg-[#ff5252] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336] sm:min-h-[40px] sm:px-4 sm:text-sm"
 				data-book
 			>
-				Записатися <ArrowRight size={16} />
+				Записатися
 			</button>
 			<button
 				class="menu-toggle group inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-[#f4f3ef] transition duration-150 hover:border-[#f44336]/50 hover:bg-white/5 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336] xl:hidden"
@@ -94,7 +94,6 @@ const pathname = Astro.url.pathname;
 					aria-current={pathname === href ? 'page' : undefined}
 				>
 					{label}
-					<ArrowRight size={14} class="opacity-50" />
 				</a>
 			))}
 		</div>
@@ -114,10 +113,10 @@ const pathname = Astro.url.pathname;
 		</div>
 		<button
 			type="button"
-			class="mt-4 flex min-h-11 w-full items-center justify-between rounded-xl bg-[#f44336] px-4 py-3 text-sm font-bold text-[#170f0f] shadow-sm transition duration-150 hover:bg-[#ff5252] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]"
+			class="mt-4 flex min-h-11 w-full items-center justify-center rounded-xl bg-[#f44336] px-4 py-3 text-sm font-bold text-[#170f0f] shadow-sm transition duration-150 hover:bg-[#ff5252] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]"
 			data-book
 		>
-			Записатися на сервіс <ArrowRight size={18} />
+			Записатися на сервіс
 		</button>
 	</nav>
 </header>

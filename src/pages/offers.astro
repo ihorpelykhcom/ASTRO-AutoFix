@@ -4,7 +4,15 @@ import PageHero from '../components/ui/PageHero.astro';
 import MetricStrip from '../components/ui/MetricStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Button from '../components/ui/Button.astro';
-import { ArrowRight, CalendarDays, Check, Cog, ShieldCheck, Star } from 'lucide-react';
+import {
+	CalendarDays,
+	Check,
+	ChevronLeft,
+	ChevronRight,
+	Cog,
+	ShieldCheck,
+	Star,
+} from 'lucide-react';
 
 const metrics = [
 	{ icon: Star, title: 'Чесна вигода', text: 'Знижки на комплексні роботи до 25%' },
@@ -106,7 +114,7 @@ const loyalty = [
 			</Fragment>
 			<Button data-book>
 				<CalendarDays size={19} />
-				Записатись зі знижкою <ArrowRight size={17} />
+				Записатись зі знижкою
 			</Button>
 			<Button variant="outline" href="#current-offers">
 				<Star size={18} />
@@ -148,7 +156,7 @@ const loyalty = [
 					<p class="mb-5 text-sm leading-relaxed text-[#b3b8b2] sm:text-base">{featured.text}</p>
 					<Button data-book data-service="Технічне обслуговування">
 						<CalendarDays size={18} />
-						Записатись на ТО <ArrowRight size={17} />
+						Записатись на ТО
 					</Button>
 				</div>
 				<span class="offer-seal absolute right-4 top-4 grid size-16 place-items-center rounded-full bg-[#f44336] text-base font-bold text-[#170f0f] shadow-lg sm:right-6 sm:top-6 sm:size-20 sm:text-2xl">
@@ -170,7 +178,7 @@ const loyalty = [
 							<h3 class="mb-2 text-base font-bold leading-snug text-white">{title}</h3>
 							<p class="mb-4 text-sm leading-relaxed text-[#b3b8b2]">{text}</p>
 							<Button variant="outline" size="sm" data-book data-service={service}>
-								Записатись <ArrowRight size={15} />
+								Записатись
 							</Button>
 						</div>
 						<span class="offer-discount absolute right-3 top-3 rounded-full bg-[#f44336] px-3 py-1 text-xs font-bold text-[#170f0f]">
@@ -192,13 +200,13 @@ const loyalty = [
 						class="seasonal-prev grid size-9 place-items-center rounded-full border border-white/40 bg-transparent text-white transition hover:border-[#f44336] hover:bg-[#f44336] hover:text-[#111] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]"
 						aria-label="Попередні сезонні пропозиції"
 					>
-						←
+						<ChevronLeft size={16} />
 					</button>
 					<button
 						class="seasonal-next grid size-9 place-items-center rounded-full border border-[#f44336] bg-[#f44336] text-[#111] transition hover:bg-[#ff5252] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]"
 						aria-label="Наступні сезонні пропозиції"
 					>
-						→
+						<ChevronRight size={16} />
 					</button>
 				</div>
 			</div>
@@ -238,7 +246,7 @@ const loyalty = [
 								aria-label={'Записатися: ' + title + ', знижка ' + discount + ' відсотків'}
 								class="absolute right-3 top-3 rounded-full bg-[#f44336] px-3 py-1 font-bold text-[#170f0f] [padding:4px_13px] [line-height:1.3]"
 							>
-								−{discount}% <ArrowRight size={14} />
+								−{discount}%
 							</Button>
 						</div>
 					</article>

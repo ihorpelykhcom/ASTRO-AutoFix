@@ -4,7 +4,7 @@ import PageHero from '../components/ui/PageHero.astro';
 import MetricStrip from '../components/ui/MetricStrip.astro';
 import Button from '../components/ui/Button.astro';
 import WorkCard from '../components/cards/WorkCard.astro';
-import { ArrowRight, CalendarDays, Car, Check, Cog, Menu, ShieldCheck, Wrench } from 'lucide-react';
+import { CalendarDays, Car, Check, Cog, Menu, ShieldCheck, Wrench } from 'lucide-react';
 
 const icons = { tool: Wrench, car: Car, shield: ShieldCheck, gear: Cog, menu: Menu, check: Check };
 
@@ -125,7 +125,7 @@ const metrics = [
 			</Fragment>
 			<Button data-book>
 				<CalendarDays size={19} />
-				Записатись на сервіс <ArrowRight size={17} />
+				Записатись на сервіс
 			</Button>
 			<Button variant="outline" href="/services/">
 				<Wrench size={19} />
@@ -182,7 +182,7 @@ const metrics = [
 				У цій категорії поки немає прикладів робіт.
 			</p>
 			<Button variant="outline" id="works-more" class="works-more mt-7">
-				Завантажити більше робіт <ArrowRight size={18} />
+				Завантажити більше робіт
 			</Button>
 		</section>
 
@@ -200,7 +200,7 @@ const metrics = [
 				</div>
 				<Button data-book class="w-full shrink-0 md:w-auto">
 					<CalendarDays size={20} />
-					Записатись на сервіс <ArrowRight size={18} />
+					Записатись на сервіс
 				</Button>
 			</div>
 		</section>

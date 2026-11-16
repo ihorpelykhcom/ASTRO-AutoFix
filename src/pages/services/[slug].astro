@@ -5,7 +5,6 @@ import MetricStrip from '../../components/ui/MetricStrip.astro';
 import Button from '../../components/ui/Button.astro';
 import FaqList from '../../components/ui/FaqList.astro';
 import {
-	ArrowRight,
 	CalendarDays,
 	Check,
 	CheckCircle2,
@@ -358,7 +357,7 @@ const stepNotes = [
 			</Fragment>
 			<Button data-book data-service={service.title}>
 				<CalendarDays size={19} />
-				Записатися на {service.short.toLowerCase()} <ArrowRight size={18} />
+				Записатися на {service.short.toLowerCase()}
 			</Button>
 			<Button variant="soft" href="tel:+380631234567">
 				<Phone size={18} />
@@ -548,11 +547,10 @@ const stepNotes = [
 					</div>
 					<div class="mt-6 border-t border-white/10 pt-4">
 						<a
-							class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-[#f44336] hover:bg-[#f44336] hover:text-[#170f0f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]"
+							class="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-[#f44336] hover:bg-[#f44336] hover:text-[#170f0f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]"
 							href="/prices/"
 						>
 							Детальні ціни
-							<ArrowRight class="h-4 w-4" />
 						</a>
 					</div>
 				</article>
@@ -614,7 +612,6 @@ const stepNotes = [
 						class="w-full shrink-0 rounded-full px-6 py-3.5 sm:w-auto"
 					>
 						Записатися на сервіс
-						<ArrowRight class="h-4 w-4" />
 					</Button>
 				</div>
 			</section>

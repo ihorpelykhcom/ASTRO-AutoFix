@@ -6,7 +6,7 @@ import Button from '../components/ui/Button.astro';
 import MapEmbed from '../components/ui/MapEmbed.astro';
 import ScheduleList from '../components/ui/ScheduleList.astro';
 import SocialLinks from '../components/ui/SocialLinks.astro';
-import { ArrowRight, CalendarDays, Car, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { CalendarDays, Car, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { site } from '../data';
 
 const metrics = [
@@ -46,7 +46,7 @@ const inputClass =
 			</Fragment>
 			<Button href="/booking/">
 				<CalendarDays size={19} />
-				Записатись на сервіс <ArrowRight size={17} />
+				Записатись на сервіс
 			</Button>
 			<Button variant="outline" href="#contact-message">
 				<Mail size={18} />
@@ -170,7 +170,7 @@ const inputClass =
 								></textarea>
 							</label>
 							<Button type="submit" class="w-full rounded-xl px-6 py-3.5 sm:w-auto">
-								Надіслати повідомлення <ArrowRight size={17} />
+								Надіслати повідомлення
 							</Button>
 							<p id="contact-status" class="mb-0 mt-2 text-[#b3b8b2]" role="status"></p>
 							<p class="mb-0 text-[#b3b8b2]">
@@ -197,7 +197,7 @@ const inputClass =
 			</p>
 			<Button href="/booking/">
 				<CalendarDays size={19} />
-				Онлайн-запис <ArrowRight size={17} />
+				Онлайн-запис
 			</Button>
 		</section>
 	</div>

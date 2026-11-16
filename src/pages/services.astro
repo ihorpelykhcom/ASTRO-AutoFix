@@ -5,17 +5,7 @@ import MetricStrip from '../components/ui/MetricStrip.astro';
 import FaqList from '../components/ui/FaqList.astro';
 import Button from '../components/ui/Button.astro';
 import ServiceCard from '../components/cards/ServiceCard.astro';
-import {
-	ArrowRight,
-	CalendarDays,
-	Car,
-	Clock,
-	Cog,
-	Menu,
-	Phone,
-	ShieldCheck,
-	Wrench,
-} from 'lucide-react';
+import { CalendarDays, Car, Clock, Cog, Menu, Phone, ShieldCheck, Wrench } from 'lucide-react';
 import { services } from '../data';
 
 const categories = ['Усі послуги', ...new Set(services.map((s) => s.category))];
@@ -79,7 +69,7 @@ const questions: [string, string][] = [
 			</Fragment>
 			<Button data-book>
 				<CalendarDays size={19} />
-				Записатись на сервіс <ArrowRight size={18} />
+				Записатись на сервіс
 			</Button>
 			<Button variant="soft" href="/prices/">
 				<Menu size={18} />
@@ -151,7 +141,7 @@ const questions: [string, string][] = [
 				</div>
 				<Button data-book data-service="Потрібна консультація" class="w-full sm:w-auto">
 					<Phone size={21} />
-					Консультація майстра <ArrowRight size={18} />
+					Консультація майстра
 				</Button>
 			</div>
 		</section>

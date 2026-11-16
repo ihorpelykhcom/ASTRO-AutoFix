@@ -1,11 +1,9 @@
 ---
 /**
  * Картка послуги в каталозі.
- * variant="catalog" — з описом і футером «від X ₴ / Детальніше →» (сторінка Послуги);
- * variant="popular" — компактна, футер «Від X ₴» + кругла стрілка (головна).
+ * variant="catalog" — з описом і футером «від X ₴ / Детальніше» (сторінка Послуги);
+ * variant="popular" — компактна, футер «Від X ₴ / Детальніше» (головна).
  */
-import { ArrowRight } from 'lucide-react';
-
 interface Service {
 	slug: string;
 	title: string;
@@ -40,11 +38,6 @@ const { service, variant = 'catalog', class: className, ...rest } = Astro.props;
 			decoding="async"
 		/>
 		<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--bg-card,#111618)] via-transparent to-transparent" />
-		{variant === 'catalog' && (
-			<span class="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white transition group-hover:border-[#f44336] group-hover:bg-[#f44336] group-hover:text-black">
-				<ArrowRight size={15} />
-			</span>
-		)}
 	</div>
 	<div class="flex flex-1 flex-col p-5">
 		<h3
@@ -77,13 +70,7 @@ const { service, variant = 'catalog', class: className, ...rest } = Astro.props;
 					від {service.price.toLocaleString('uk-UA')} ₴
 				</span>
 			)}
-			{variant === 'popular' ? (
-				<span class="flex size-7 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition-colors group-hover:border-[#f44336] group-hover:bg-[#f44336] group-hover:text-black">
-					<ArrowRight size={14} />
-				</span>
-			) : (
-				<span class="text-white/60 transition-colors group-hover:text-white">Детальніше →</span>
-			)}
+			<span class="text-white/60 transition-colors group-hover:text-white">Детальніше</span>
 		</div>
 	</div>
 </a>

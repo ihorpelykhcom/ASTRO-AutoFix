@@ -5,7 +5,7 @@ import MetricStrip from '../components/ui/MetricStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Button from '../components/ui/Button.astro';
 import ReviewCard from '../components/cards/ReviewCard.astro';
-import { ArrowRight, CalendarDays, Car, Mail, ShieldCheck, Star, Wrench } from 'lucide-react';
+import { CalendarDays, Car, Mail, ShieldCheck, Star, Wrench } from 'lucide-react';
 
 const metrics = [
 	{ icon: Star, title: '4.9 / 5.0', text: 'Середній рейтинг у Google' },
@@ -71,7 +71,7 @@ const platforms = [
 			</Fragment>
 			<Button data-book>
 				<CalendarDays size={19} />
-				Записатись на сервіс <ArrowRight size={17} />
+				Записатись на сервіс
 			</Button>
 			<Button variant="outline" data-write-review>
 				<Mail size={18} />
@@ -97,7 +97,7 @@ const platforms = [
 				))}
 			</div>
 			<Button variant="outline" id="more-reviews" class="feedback-more mt-7">
-				Завантажити більше відгуків <ArrowRight size={17} />
+				Завантажити більше відгуків
 			</Button>
 		</section>
 
@@ -189,9 +189,7 @@ const platforms = [
 				<p class="mb-0 text-sm text-white/50 [color:#b3b8b2]">
 					Відгук збережеться лише у вашому браузері. Публічне надсилання ще не підключене.
 				</p>
-				<Button type="submit">
-					Зберегти відгук <ArrowRight size={17} />
-				</Button>
+				<Button type="submit">Зберегти відгук</Button>
 				<p id="review-save-status" role="status"></p>
 			</form>
 		</dialog>

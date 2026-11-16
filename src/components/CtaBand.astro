@@ -4,7 +4,6 @@
  * Заголовок і текст — слоти (щоб вставляти акцентні <span> та <br>).
  */
 import Button from './ui/Button.astro';
-import { ArrowRight } from 'lucide-react';
 
 interface Props {
 	buttonLabel: string;
@@ -45,7 +44,7 @@ const {
 			{...buttonData}
 			class="shrink-0 sm:w-auto"
 		>
-			{buttonLabel} <ArrowRight size={17} />
+			{buttonLabel}
 		</Button>
 	</div>
 </section>
