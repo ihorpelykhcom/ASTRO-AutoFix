@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
 import MetricStrip from '../../components/ui/MetricStrip.astro';
 import Button from '../../components/ui/Button.astro';
+import FaqList from '../../components/ui/FaqList.astro';
 import {
 	ArrowRight,
 	CalendarDays,
@@ -619,34 +620,33 @@ const stepNotes = [
 			</section>
 
 			{/* FAQ */}
-			<section class="mx-auto mt-12 w-full max-w-[1320px]">
-				<p class="mb-1 text-sm font-bold uppercase tracking-[.16em] text-[#f44336] [color:#b3b8b2]">
-					КОРИСНО ЗНАТИ
-				</p>
-				<h2 class="mb-4 text-2xl font-bold text-white [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08] [text-wrap:balance]">
-					Поширені запитання водіїв
-				</h2>
-				{[
-					{
-						q: `Скільки часу займає ${service.short.toLowerCase()}?`,
-						a: 'Більшість планових робіт виконуємо в день звернення за 45–120 хвилин. Для складніших завдань оголошуємо точний термін здачі авто ще на етапі прийому.',
-					},
-					{
-						q: `Чи діє офіційна гарантія на ${service.short.toLowerCase()}?`,
-						a: 'Так, ми надаємо письмову гарантію 12 місяців або 20 000 км пробігу як на виконані майстром роботи, так і на встановлені запчастини з нашого складу.',
-					},
-					{
-						q: 'Чи зміниться узгоджена ціна у процесі ремонту?',
-						a: 'Ні, сума в заказ-наряді є остаточною. Якщо під час розбирання майстер виявить приховані дефекти, ми надішлемо вам відео у месенджер і проведемо ремонт лише після вашої згоди.',
-					},
-				].map(({ q, a }, i) => (
-					<details class:list={['border-white/10', i === 2 ? 'border-y' : 'border-t']}>
-						<summary class="cursor-pointer py-4 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]">
-							{q}
-						</summary>
-						<p class="pb-4 text-sm leading-6 text-white/60 [color:#b3b8b2]">{a}</p>
-					</details>
-				))}
+			<section class="mx-auto mt-14 grid w-full max-w-[1320px] grid-cols-1 items-start gap-8 md:grid-cols-[0.7fr_1.3fr] lg:gap-12">
+				<div>
+					<h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+						Часті <br class="hidden md:block" />
+						запитання
+					</h2>
+					<span
+						class="mt-4 block h-1.5 w-20 rotate-[-3deg] rounded-full bg-[#f44336]"
+						aria-hidden="true"
+					></span>
+				</div>
+				<FaqList
+					items={[
+						[
+							`Скільки часу займає ${service.short.toLowerCase()}?`,
+							'Більшість планових робіт виконуємо в день звернення за 45–120 хвилин. Для складніших завдань оголошуємо точний термін здачі авто ще на етапі прийому.',
+						],
+						[
+							`Чи діє офіційна гарантія на ${service.short.toLowerCase()}?`,
+							'Так, ми надаємо письмову гарантію 12 місяців або 20 000 км пробігу як на виконані майстром роботи, так і на встановлені запчастини з нашого складу.',
+						],
+						[
+							'Чи зміниться узгоджена ціна у процесі ремонту?',
+							'Ні, сума в заказ-наряді є остаточною. Якщо під час розбирання майстер виявить приховані дефекти, ми надішлемо вам відео у месенджер і проведемо ремонт лише після вашої згоди.',
+						],
+					]}
+				/>
 			</section>
 		</div>
 	</main>

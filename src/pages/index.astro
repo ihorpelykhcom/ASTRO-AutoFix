@@ -11,6 +11,7 @@ import ServiceCard from '../components/cards/ServiceCard.astro';
 import WorkCard from '../components/cards/WorkCard.astro';
 import ReviewCard from '../components/cards/ReviewCard.astro';
 import TeamCard from '../components/cards/TeamCard.astro';
+import FaqList from '../components/ui/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
 import {
 	ArrowRight,
@@ -25,7 +26,7 @@ import {
 	Star,
 	Wrench,
 } from 'lucide-react';
-import { services } from '../data';
+import { services, faq } from '../data';
 
 const icons = {
 	car: Car,
@@ -527,6 +528,21 @@ const offersPair = [
 				<MapEmbed height="h-full min-h-[320px]" />
 			</div>
 		</Section>
+
+		{/* Часті запитання */}
+		<section class="container catalog-faq mx-auto grid w-full max-w-[1320px] grid-cols-1 items-start gap-8 px-4 py-12 sm:px-6 md:grid-cols-[0.7fr_1.3fr] lg:gap-12 lg:px-8">
+			<div>
+				<h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+					Часті <br class="hidden md:block" />
+					запитання
+				</h2>
+				<span
+					class="mt-4 block h-1.5 w-20 rotate-[-3deg] rounded-full bg-[#f44336]"
+					aria-hidden="true"
+				></span>
+			</div>
+			<FaqList items={faq} />
+		</section>
 
 		{/* Твоє авто заслуговує на краще */}
 		<CtaBand buttonLabel="Записатися на сервіс у Львові" buttonHref="/booking/">
