@@ -2,56 +2,30 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import MetricStrip from '../components/ui/MetricStrip.astro';
+import Section from '../components/ui/Section.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Button from '../components/ui/Button.astro';
-import {
-	CalendarDays,
-	Check,
-	ChevronLeft,
-	ChevronRight,
-	Cog,
-	ShieldCheck,
-	Star,
-} from 'lucide-react';
+import { CalendarDays, Check, Gift, Percent, ShieldCheck, Sparkles, Users } from 'lucide-react';
 
 const metrics = [
-	{ icon: Star, title: 'Чесна вигода', text: 'Знижки на комплексні роботи до 25%' },
-	{
-		icon: CalendarDays,
-		title: 'Сезонні пропозиції',
-		text: 'Вчасна підготовка авто до літа й зими',
-	},
-	{
-		icon: Check,
-		title: 'Бонуси за візити',
-		text: 'Кешбек 5% на ваш рахунок з кожного чека',
-	},
-	{
-		icon: ShieldCheck,
-		title: 'Офіційна гарантія',
-		text: '12 місяців або 20 000 км на всі роботи',
-	},
+	{ icon: Percent, title: 'До −20%', text: 'Вигода на комплексних пакетах ТО' },
+	{ icon: Gift, title: '24 пункти — 0 ₴', text: 'Інспекція безпеки під час планового ТО' },
+	{ icon: Users, title: '500 ₴ бонус', text: 'Вам і другу за рекомендацію сервісу' },
+	{ icon: ShieldCheck, title: 'Гарантія 12 міс.', text: 'Поширюється на всі акційні роботи' },
 ];
 
-const featured = {
-	badge: 'Топ пропозиція місяця',
-	title: 'Комплексне ТО',
-	discount: '20',
-	text: 'Заміна масла, трьох фільтрів та повна діагностика ходової частини по 24 пунктах у подарунок.',
-};
-
-const offersPair = [
+const secondaryOffers = [
 	{
-		title: 'Сезонна заміна шин',
-		text: 'Шиномонтаж, балансування та перевірка тиску.',
-		discount: '15',
+		badge: 'Вигода −15%',
+		title: 'Сезонний шиномонтаж + перевірка гальм',
+		text: 'Комплексне перебортування 4 коліс із балансуванням до 1 грама, очищенням маточин та безкоштовним заміром залишку колодок і дисків.',
 		image: 'tires',
-		service: 'Шиномонтаж',
+		service: 'Шиномонтаж і балансування',
 	},
 	{
-		title: 'Обслуговування гальмівної системи',
-		text: 'Заміна колодок, дисків та діагностика гальм.',
-		discount: '10',
+		badge: 'Вигода −15%',
+		title: 'Ревізія гальмівної системи під ключ',
+		text: 'Заміна комплекту дисків і колодок однієї осі зі знижкою 15% на апаратну заміну гальмівної рідини DOT 4 під тиском.',
 		image: 'brakes',
 		service: 'Гальмівна система',
 	},
@@ -59,249 +33,220 @@ const offersPair = [
 
 const seasonal = [
 	{
-		season: 'Зимовий сезон',
-		title: 'Комплексна підготовка до зими',
-		text: 'Перевірка температури замерзання антифризу, тест ємності АКБ під навантаженням та обробка замків.',
-		discount: '15',
+		season: 'Зимовий пакет',
+		discount: '−15%',
+		title: 'Підготовка авто до морозів',
+		text: 'Рефрактометрія антифризу, навантажувальний тест АКБ та генератора, перевірка свічок і профілактика ущільнювачів.',
 		image: 'tires',
 		service: 'Технічне обслуговування',
 	},
 	{
-		season: 'Весняний сезон',
-		title: 'Ревізія ходової після зими',
-		text: 'Повна діагностика підвіски на гідропідйомнику, перевірка сайлентблоків, амортизаторів і 3D-розвал.',
-		discount: '15',
+		season: 'Весняний пакет',
+		discount: '−15%',
+		title: 'Діагностика підвіски після зими',
+		text: 'Повна дефектовка ходової на підйомнику, перевірка амортизаторів і сайлентблоків та 3D-регулювання розвалу-сходження Hunter.',
 		image: 'workshop',
-		service: 'Діагностика автомобіля',
+		service: 'Ремонт ходової частини',
 	},
 	{
-		season: 'Літній сезон',
-		title: 'Клімат-контроль та кондиціонер',
-		text: 'Перевірка витоків азотом під тиском, апаратна заправка фреону за вагою та озонова дезінфекція салону.',
-		discount: '20',
+		season: 'Літній пакет',
+		discount: '−20%',
+		title: 'Чистий клімат та кондиціонер',
+		text: 'Опресування контуру азотом 18 бар, апаратна заправка фреону за заводською нормою та антибактеріальне озонування салону.',
 		image: 'engine',
-		service: 'Кондиціонер',
+		service: 'Клімат-контроль і кондиціонер',
 	},
 ];
 
 const loyalty = [
 	{
-		icon: Cog,
-		title: 'Кешбек 5% на баланс',
-		text: 'Накопичуйте бонуси з кожного чека та оплачуйте ними до 30% вартості робіт.',
+		icon: Sparkles,
+		title: 'Кешбек 5% на сервісний баланс',
+		text: 'З кожного закритого заказ-наряду нараховуємо 5% бонусами за номером телефону. Оплачуйте ними до 30% вартості наступних робіт.',
 	},
 	{
-		icon: Star,
-		title: 'Приведи друга — по 500 грн',
-		text: 'Друг отримує 500 грн знижки на перший візит, а ви — 500 грн на свій бонусний рахунок.',
+		icon: Users,
+		title: 'Програма «Приведи друга» — по 500 ₴',
+		text: 'Ваш знайомий отримує 500 ₴ знижки на перший візит в AutoFix, а ви — 500 ₴ на бонусний рахунок після його обслуговування.',
 	},
 	{
 		icon: ShieldCheck,
-		title: 'Безкоштовний огляд',
-		text: 'Контрольна перевірка підвіски по 24 точках кожні 6 місяців для постійних клієнтів.',
+		title: 'Безкоштовний контрольний огляд',
+		text: 'Для постійних клієнтів проводимо профілактичну перевірку рівнів рідин і підвіски кожні 6 місяців без оплати.',
 	},
 ];
 ---
 
-<Layout title="Акції та пропозиції">
-	<div class="services-page offers-page text-[#f4f3ef] [&_h2_span]:[color:#f44336] [padding-bottom:28px]">
-		<PageHero
-			crumbs={[{ href: '/', label: 'Головна' }, { label: 'Акції та пропозиції' }]}
-			intro="Чесна вигода на якісний автосервіс у Львові. Офіційна гарантія 12 місяців на кожну акційну пропозицію."
-		>
-			<Fragment slot="title">
-				Акції та <span>вигідні пакети</span>
-			</Fragment>
-			<Button data-book>
-				<CalendarDays size={19} />
-				Записатись зі знижкою
-			</Button>
-			<Button variant="outline" href="#current-offers">
-				<Star size={18} />
-				Усі діючі акції
-			</Button>
-		</PageHero>
+<Layout title="Акції, комплексні пакети та програма лояльності">
+	<PageHero
+		image="/images/oil.jpg"
+		crumbs={[{ href: '/', label: 'Головна' }, { label: 'Акції та пакети' }]}
+		intro="Прозора економія на регулярному обслуговуванні без компромісів щодо якості запчастин. Усі знижки фіксуються в заказ-наряді разом із гарантією 12 місяців."
+	>
+		<Fragment slot="title">Акції та вигідні сервісні пакети</Fragment>
+		<Button size="lg" href="/booking/">
+			<CalendarDays size={18} />
+			<span>Записатися за акцією</span>
+		</Button>
+		<Button variant="outline" size="lg" href="#seasonal-packages">
+			<span>Сезонні комплекси</span>
+		</Button>
+	</PageHero>
 
-		<MetricStrip items={metrics} />
+	<MetricStrip items={metrics} />
 
-		<section
-			class="container offers-current mx-auto w-full max-w-[1320px] px-4 py-10 sm:px-6 md:py-14 lg:px-8 [padding-block:28px_20px] [scroll-margin-top:20px]"
-			id="current-offers"
-		>
-			<h2 class="mb-3 text-2xl font-semibold [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08] [text-wrap:balance]">
-				Актуальні <span>пропозиції</span>
-			</h2>
-			<p class="offers-demo mb-5 max-w-3xl text-sm leading-5 text-white/70 [color:#b3b8b2]">
-				Оберіть вигідний пакет обслуговування. Знижка фіксується під час підтвердження запису в
-				заказ-наряді.
-			</p>
+	{/* Головна пропозиція + 2 додаткові */}
+	<Section subtitle="Знижка закріплюється за вашим автомобілем під час онлайн-запису на будь-яку зручну дату.">
+		<Fragment slot="title">Актуальні акції місяця</Fragment>
 
-			{/* Головна пропозиція місяця */}
-			<article class="offer-featured relative mb-4 grid overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] [border:1px_solid_#ffffff50] [border-radius:var(--r-xl)] [isolation:isolate] [&>img]:absolute [&>img]:inset-0 [&>img]:z-[-2] [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>img]:object-[75%_center] [&:after]:absolute [&:after]:inset-0 [&:after]:z-[-1] [&:after]:[content:''] [&:after]:[background:linear-gradient(90deg,_#080b0dfa_0%,_#080b0dd9_38%,_#080b0d20_85%)] md:grid-cols-2 [min-height:250px]">
-				<img
-					class="h-48 w-full object-cover md:h-full [display:block] [width:100%] [object-fit:cover]"
-					src="/images/oil.jpg"
-					alt="Заміна моторного масла"
-				/>
-				<div class="offer-featured-copy flex flex-col items-start justify-center p-5 sm:p-8 lg:p-12">
-					<span class="offer-top mb-3 inline-flex items-center gap-2 rounded-full bg-[#f44336] px-3.5 py-1.5 text-sm font-bold text-[#111]">
-						<Star size={15} />
-						{featured.badge}
+		<article class="surface-card grid grid-cols-1 overflow-hidden p-3 lg:grid-cols-[1.08fr_0.92fr]">
+			<div class="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
+				<div class="mb-4 flex flex-wrap items-center gap-2.5">
+					<span class="rounded-full bg-[#b91c1c] px-3.5 py-1 text-xs font-bold text-white">
+						Головна пропозиція · −20%
 					</span>
-					<h3 class="mb-3 text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
-						{featured.title}
-						<br />
-						зі знижкою <span class="text-[#f44336]">{featured.discount}%</span>
-					</h3>
-					<p class="mb-5 text-sm leading-relaxed text-[#b3b8b2] sm:text-base">{featured.text}</p>
-					<Button data-book data-service="Технічне обслуговування">
+					<span class="rounded-full bg-[#f5f6f8] px-3 py-1 text-xs font-semibold text-[#475569]">
+						Час виконання: 45–60 хв
+					</span>
+				</div>
+
+				<h3 class="text-2xl font-extrabold tracking-[-0.02em] text-[#0f172a] sm:text-3xl">
+					Комплексне ТО + діагностика 24 вузлів у подарунок
+				</h3>
+				<p class="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
+					Заміна моторної оливи за допуском виробника та трьох фільтрів (масляний, повітряний,
+					салонний) зі знижкою 20% на комплекс робіт і безкоштовною перевіркою ходової та гальм на
+					підйомнику.
+				</p>
+
+				<ul class="mt-5 grid grid-cols-1 gap-2.5 text-sm font-semibold text-[#0f172a] sm:grid-cols-2">
+					<li class="flex items-center gap-2">
+						<Check size={16} className="text-[#b91c1c]" />
+						<span>Фільтри Mann / Mahle на складі</span>
+					</li>
+					<li class="flex items-center gap-2">
+						<Check size={16} className="text-[#b91c1c]" />
+						<span>Письмова гарантія 12 місяців</span>
+					</li>
+				</ul>
+
+				<div class="mt-7">
+					<Button size="lg" href="/booking/?service=Технічне обслуговування">
 						<CalendarDays size={18} />
-						Записатись на ТО
+						<span>Записатися на комплексне ТО</span>
 					</Button>
 				</div>
-				<span class="offer-seal absolute right-4 top-4 grid size-16 place-items-center rounded-full bg-[#f44336] text-base font-bold text-[#170f0f] shadow-lg sm:right-6 sm:top-6 sm:size-20 sm:text-2xl">
-					−{featured.discount}%
-				</span>
-			</article>
+			</div>
 
-			{/* Пара додаткових пропозицій */}
-			<div class="offers-pair grid grid-cols-1 gap-4 md:grid-cols-2 mt-4">
-				{offersPair.map(({ title, text, discount, image, service }) => (
-					<article class="offer-small relative grid min-h-48 grid-cols-[36%_1fr] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:border-[#f44336]/40">
+			<div class="relative min-h-[240px] overflow-hidden rounded-2xl bg-[#eceff3] lg:min-h-full">
+				<img
+					class="h-full w-full object-cover"
+					src="/images/oil.jpg"
+					alt="Комплексне технічне обслуговування в AutoFix"
+					loading="lazy"
+				/>
+			</div>
+		</article>
+
+		<div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+			{secondaryOffers.map((item) => (
+				<article class="surface-card flex flex-col overflow-hidden p-3 xl:grid xl:grid-cols-[220px_1fr]">
+					<div class="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#eceff3] xl:aspect-auto xl:h-full">
 						<img
-							class="h-full w-full object-cover block"
-							src={'/images/' + image + '.jpg'}
-							alt={title}
+							class="h-full w-full object-cover"
+							src={`/images/${item.image}.jpg`}
+							alt={item.title}
 							loading="lazy"
 						/>
-						<div class="p-4 sm:p-5">
-							<h3 class="mb-2 text-base font-bold leading-snug text-white">{title}</h3>
-							<p class="mb-4 text-sm leading-relaxed text-[#b3b8b2]">{text}</p>
-							<Button variant="outline" size="sm" data-book data-service={service}>
-								Записатись
-							</Button>
+					</div>
+					<div class="flex flex-col justify-between p-4 sm:p-5">
+						<div>
+							<span class="mb-2 block text-xs font-bold text-[#b91c1c]">{item.badge}</span>
+							<h3 class="text-lg font-extrabold text-[#0f172a]">{item.title}</h3>
+							<p class="mt-2 text-sm leading-relaxed text-[#475569]">{item.text}</p>
 						</div>
-						<span class="offer-discount absolute right-3 top-3 rounded-full bg-[#f44336] px-3 py-1 text-xs font-bold text-[#170f0f]">
-							−{discount}%
-						</span>
-					</article>
-				))}
-			</div>
-		</section>
-
-		{/* Сезонні пропозиції */}
-		<section class="container offers-seasonal mx-auto w-full max-w-[1320px] px-4 py-8 sm:px-6 md:py-12 lg:px-8">
-			<div class="offers-section-heading mb-6 flex items-center justify-between gap-4">
-				<h2 class="mb-0 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-					Сезонні <span class="text-[#f44336]">пропозиції</span>
-				</h2>
-				<div class="flex gap-3">
-					<button
-						class="seasonal-prev grid size-9 place-items-center rounded-full border border-white/40 bg-transparent text-white transition hover:border-[#f44336] hover:bg-[#f44336] hover:text-[#111] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]"
-						aria-label="Попередні сезонні пропозиції"
-					>
-						<ChevronLeft size={16} />
-					</button>
-					<button
-						class="seasonal-next grid size-9 place-items-center rounded-full border border-[#f44336] bg-[#f44336] text-[#111] transition hover:bg-[#ff5252] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]"
-						aria-label="Наступні сезонні пропозиції"
-					>
-						<ChevronRight size={16} />
-					</button>
-				</div>
-			</div>
-			<div class="offers-seasonal-track flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:[display:none]">
-				{seasonal.map(({ season, title, text, discount, image, service }, i) => (
-					<article
-						class:list={[
-							"offer-season relative min-w-[85%] snap-start overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] [border-radius:var(--r-lg)] [isolation:isolate] [&>img]:absolute [&>img]:inset-0 [&>img]:z-[-2] [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&:after]:absolute [&:after]:inset-0 [&:after]:z-[-1] [&:after]:[content:''] [&:after]:[background:linear-gradient(90deg,_#111618e8,_#11161890_65%,_#11161840)] sm:min-w-[48%] lg:min-w-[32%]",
-							{ winter: i === 0, spring: i === 1 },
-						]}
-					>
-						<img
-							class="absolute inset-0 h-full w-full object-cover opacity-30 [display:block]"
-							src={'/images/' + image + '.jpg'}
-							alt=""
-							loading="lazy"
-						/>
-						<div class="relative z-10 flex min-h-64 flex-col items-start p-5">
-							<span class="offer-season-label mb-3 inline-flex items-center gap-2 rounded-full border border-[#ff525245] bg-[#11141699] px-[9px] py-1 text-sm font-semibold text-[#f44336] [margin-bottom:19px] [padding:4px_9px]">
-								{i === 0 ? (
-									<Cog size={17} />
-								) : i === 1 ? (
-									<Check size={17} />
-								) : (
-									<CalendarDays size={17} />
-								)}
-								{season}
-							</span>
-							<h3 class="mb-2 text-base font-semibold [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08]">
-								{title}
-							</h3>
-							<p class="mb-5 text-sm leading-5 text-white/65 [color:#b3b8b2]">{text}</p>
+						<div class="mt-5">
 							<Button
+								variant="soft"
 								size="sm"
-								data-book
-								data-service={service}
-								aria-label={'Записатися: ' + title + ', знижка ' + discount + ' відсотків'}
-								class="absolute right-3 top-3 rounded-full bg-[#f44336] px-3 py-1 font-bold text-[#170f0f] [padding:4px_13px] [line-height:1.3]"
+								href={`/booking/?service=${encodeURIComponent(item.service)}`}
 							>
-								−{discount}%
+								Забронювати зі знижкою
 							</Button>
 						</div>
-					</article>
-				))}
-			</div>
-		</section>
-
-		{/* Бонуси та реферальна програма */}
-		<section class="container offers-loyalty mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-6 rounded-2xl border border-white/10 bg-[#111618] p-6 sm:p-8 lg:grid-cols-[1.4fr_repeat(3,_1fr)] [&_article]:border-l [&_article]:border-white/15 [&_article]:pl-6 [&_article_svg]:mb-2 [&_article_svg]:text-[#f44336] [&_h3]:mb-1 [&_p]:text-[#d6ded8] max-[560px]:[&_article]:border-l-0 max-[560px]:[&_article]:border-t max-[560px]:[&_article]:border-white/10 max-[560px]:[&_article]:pl-0 max-[560px]:[&_article]:pt-4">
-			<div>
-				<h2 class="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
-					Бонуси та
-					<br />
-					<span class="text-[#f44336]">"Приведи друга"</span>
-				</h2>
-				<p class="mt-2 text-sm leading-relaxed text-[#b3b8b2]">
-					Діліться надійним сервісом
-					<br />
-					та заощаджуйте на кожному ТО!
-				</p>
-			</div>
-			{loyalty.map(({ icon: Icon, title, text }) => (
-				<article>
-					<Icon size={35} />
-					<h3 class="mb-2 text-base font-semibold [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08]">
-						{title}
-					</h3>
-					<p class="mb-5 text-sm leading-5 text-white/65 [color:#b3b8b2]">{text}</p>
+					</div>
 				</article>
 			))}
-		</section>
+		</div>
+	</Section>
 
-		<CtaBand buttonLabel="Записатись зі знижкою" class="[margin-top:30px]">
-			<Fragment slot="title">
-				Бажаєте зафіксувати <br />
-				<span>акційну ціну?</span>
-			</Fragment>
-			<Fragment slot="text">
-				Запишіться на зручний день — закріпимо знижку за вашим авто та узгодимо зручний час візиту.
-			</Fragment>
-		</CtaBand>
-	</div>
+	{/* Сезонні комплекси */}
+	<section class="rounded-[32px] bg-white py-4 sm:rounded-[40px]" id="seasonal-packages">
+		<Section subtitle="Своєчасна профілактика перед зміною температурного режиму захищає від дорогих поломок у дорозі.">
+			<Fragment slot="title">Сезонні пакети підготовки авто</Fragment>
+			<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+				{seasonal.map((s) => (
+					<article class="flex flex-col overflow-hidden rounded-3xl bg-[#f5f6f8] p-3">
+						<div class="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#eceff3]">
+							<img
+								class="h-full w-full object-cover"
+								src={`/images/${s.image}.jpg`}
+								alt={s.title}
+								loading="lazy"
+							/>
+							<div class="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+								<span class="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[#0f172a] shadow-sm backdrop-blur-md">
+									{s.season}
+								</span>
+								<span class="rounded-lg bg-[#b91c1c] px-2.5 py-1 text-xs font-bold text-white">
+									{s.discount}
+								</span>
+							</div>
+						</div>
+
+						<div class="flex flex-1 flex-col justify-between px-3 pb-3 pt-4">
+							<div>
+								<h3 class="text-lg font-extrabold text-[#0f172a]">{s.title}</h3>
+								<p class="mt-2 text-sm leading-relaxed text-[#475569]">{s.text}</p>
+							</div>
+							<div class="mt-5">
+								<Button
+									variant="outline"
+									size="sm"
+									href={`/booking/?service=${encodeURIComponent(s.service)}`}
+									class="w-full"
+								>
+									Записатися на пакет
+								</Button>
+							</div>
+						</div>
+					</article>
+				))}
+			</div>
+		</Section>
+	</section>
+
+	{/* Програма лояльності */}
+	<Section subtitle="Бонусна система діє автоматично за вашим номером телефону з першого візиту — без пластикових карток.">
+		<Fragment slot="title">Програма лояльності AutoFix Club</Fragment>
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+			{loyalty.map(({ icon: Icon, title, text }) => (
+				<article class="surface-card flex flex-col items-start p-7">
+					<span class="mb-4 flex size-12 items-center justify-center rounded-2xl bg-[#fef2f2] text-[#b91c1c]">
+						<Icon size={22} />
+					</span>
+					<h3 class="mb-2 text-lg font-extrabold text-[#0f172a]">{title}</h3>
+					<p class="text-sm leading-relaxed text-[#475569]">{text}</p>
+				</article>
+			))}
+		</div>
+	</Section>
+
+	<CtaBand buttonLabel="Зафіксувати акційну ціну" buttonHref="/booking/">
+		<Fragment slot="title">Оберіть зручний день — ми закріпимо знижку за вашим авто</Fragment>
+		<Fragment slot="text">
+			Залиште онлайн-заявку сьогодні, а приїжджайте у зручний день протягом місяця за фіксованим
+			акційним прайсом.
+		</Fragment>
+	</CtaBand>
 </Layout>
-
-<script>
-	const track = document.querySelector<HTMLElement>('.offers-seasonal-track')!;
-	function move(direction: number) {
-		const card = track.querySelector<HTMLElement>('.offer-season')!;
-		const amount = card.getBoundingClientRect().width + 16;
-		if (direction > 0 && track.scrollLeft + track.clientWidth >= track.scrollWidth - 2)
-			track.scrollTo({ left: 0, behavior: 'smooth' });
-		else if (direction < 0 && track.scrollLeft <= 2)
-			track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
-		else track.scrollBy({ left: direction * amount, behavior: 'smooth' });
-	}
-	document.querySelector('.seasonal-prev')!.addEventListener('click', () => move(-1));
-	document.querySelector('.seasonal-next')!.addEventListener('click', () => move(1));
-</script>

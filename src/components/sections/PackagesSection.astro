@@ -1,0 +1,97 @@
+---
+import { Check, Clock } from 'lucide-react';
+import Button from '../ui/Button.astro';
+import Section from '../ui/Section.astro';
+import { servicePackages } from '../../data/home';
+---
+
+<Section
+	subtitle="Фіксовані регламентні пакети зі зрозумілим складом робіт та прогнозованим часом виконання."
+	link={{ href: '/offers/', label: 'Усі акції та пакети' }}
+>
+	<Fragment slot="title">Популярні пакети обслуговування</Fragment>
+	<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+		{servicePackages.map((pkg) => (
+			<article
+				class:list={[
+					'flex flex-col justify-between rounded-3xl p-7 sm:p-8',
+					pkg.featured ? 'bg-[#b91c1c] text-white' : 'surface-card text-[#0f172a]',
+				]}
+			>
+				<div>
+					<div class="mb-5 flex items-center justify-between gap-2">
+						<span
+							class:list={[
+								'rounded-full px-3 py-1 text-xs font-bold',
+								pkg.featured ? 'bg-white/20 text-white' : 'bg-[#fef2f2] text-[#b91c1c]',
+							]}
+						>
+							{pkg.tag}
+						</span>
+						<span
+							class:list={[
+								'inline-flex items-center gap-1 text-xs font-semibold',
+								pkg.featured ? 'text-red-100' : 'text-[#64748b]',
+							]}
+						>
+							<Clock size={13} />
+							<span>{pkg.duration}</span>
+						</span>
+					</div>
+
+					<h3
+						class:list={['text-xl font-extrabold', pkg.featured ? 'text-white' : 'text-[#0f172a]']}
+					>
+						{pkg.title}
+					</h3>
+					<div class="mt-2 flex items-baseline gap-1.5">
+						<span
+							class:list={['text-xs font-medium', pkg.featured ? 'text-red-100' : 'text-[#64748b]']}
+						>
+							робота від
+						</span>
+						<strong class="text-3xl font-extrabold tabular-nums">{pkg.price} ₴</strong>
+					</div>
+					<p
+						class:list={[
+							'mt-3 text-sm leading-relaxed',
+							pkg.featured ? 'text-red-100' : 'text-[#475569]',
+						]}
+					>
+						{pkg.description}
+					</p>
+
+					<ul
+						class:list={[
+							'mt-6 space-y-2.5 rounded-2xl p-4 text-sm',
+							pkg.featured ? 'bg-white/10 text-white' : 'bg-[#f5f6f8] text-[#334155]',
+						]}
+					>
+						{pkg.points.map((pt) => (
+							<li class="flex items-start gap-2.5">
+								<Check
+									size={16}
+									className={
+										pkg.featured ? 'mt-0.5 shrink-0 text-red-200' : 'mt-0.5 shrink-0 text-[#b91c1c]'
+									}
+								/>
+								<span>{pt}</span>
+							</li>
+						))}
+					</ul>
+				</div>
+
+				<div class="mt-6">
+					<Button
+						variant={pkg.featured ? 'white' : 'soft'}
+						size="lg"
+						href={`/booking/?service=${encodeURIComponent(pkg.service)}`}
+						class="w-full"
+					>
+						Записатися на пакет
+					</Button>
+				</div>
+			</article>
+		))}
+	</div>
+</Section>

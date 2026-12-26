@@ -1,6 +1,5 @@
 ---
-/** Таблиця графіку роботи: дні тижня та години. */
-import { CalendarDays } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { schedule } from '../../data';
 
 interface Props {
@@ -9,21 +8,14 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<dl class:list={['space-y-2', className]}>
-	{schedule.map(([day, hours], i) => (
-		<div class="flex items-center justify-between border-b border-white/10 pb-2 text-sm">
-			<dt class="flex items-center gap-2 text-white/80">
-				<CalendarDays size={16} class="text-[#f44336]" />
-				{day}
+<dl class:list={['space-y-2.5', className]}>
+	{schedule.map(([day, hours]) => (
+		<div class="flex items-center justify-between rounded-2xl bg-[#f5f6f8] px-4 py-3 text-sm">
+			<dt class="flex items-center gap-2.5 font-medium text-[#475569]">
+				<Clock size={16} className="text-[#b91c1c]" />
+				<span>{day}</span>
 			</dt>
-			<dd
-				class:list={[
-					'm-0 font-semibold',
-					i === schedule.length - 1 ? 'text-[#f44336]' : 'text-white',
-				]}
-			>
-				{hours}
-			</dd>
+			<dd class="m-0 font-bold tabular-nums text-[#0f172a]">{hours}</dd>
 		</div>
 	))}
 </dl>

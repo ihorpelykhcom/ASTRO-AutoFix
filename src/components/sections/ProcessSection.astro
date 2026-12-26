@@ -1,0 +1,26 @@
+---
+import Section from '../ui/Section.astro';
+import { steps } from '../../data/home';
+---
+
+<section class="rounded-[32px] bg-white py-4 sm:rounded-[40px]">
+	<Section subtitle="Простий і зрозумілий процес без черг та очікування — від заявки до видачі готового авто.">
+		<Fragment slot="title">Як проходить обслуговування</Fragment>
+		<div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+			{steps.map(({ icon: Icon, title, text }, i) => (
+				<article class="rounded-3xl bg-[#f5f6f8] p-6">
+					<div class="mb-5 flex items-center justify-between">
+						<span class="flex size-12 items-center justify-center rounded-2xl bg-white text-[#b91c1c] shadow-xs">
+							<Icon size={21} />
+						</span>
+						<span class="rounded-full bg-white px-3 py-1 text-xs font-bold tabular-nums text-[#b91c1c] shadow-2xs">
+							Крок 0{i + 1}
+						</span>
+					</div>
+					<h3 class="mb-2 text-lg font-extrabold text-[#0f172a]">{title}</h3>
+					<p class="text-sm leading-relaxed text-[#475569]">{text}</p>
+				</article>
+			))}
+		</div>
+	</Section>
+</section>

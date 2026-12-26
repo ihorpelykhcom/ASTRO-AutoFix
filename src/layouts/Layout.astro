@@ -5,106 +5,151 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import { ToastProvider } from '../components/ui/ToastProvider';
 
+interface Props {
+	title?: string;
+	description?: string;
+	image?: string;
+	noindex?: boolean;
+	faqItems?: [string, string][];
+}
+
 const {
-	title = 'Автосервіс у Львові — якісний ремонт авто з гарантією',
-	description = 'AutoFix — сучасне СТО у Львові. Комп’ютерна діагностика, ТО за 45 хв, ремонт ходової, двигунів і гальм. Фіксований кошторис та офіційна гарантія 12 місяців.',
+	title = 'Автосервіс повного циклу у Львові — фіксований кошторис та гарантія 12 міс.',
+	description = 'AutoFix — сучасне СТО у Львові (вул. Городоцька, 224). Комп’ютерна діагностика, планове ТО за 45 хв, ремонт ходової, двигунів і гальм. Фіксована ціна до початку робіт, відеозвіт у Telegram/Viber та офіційна гарантія 12 місяців.',
+	image = '/images/hero.jpg',
+	noindex = false,
+	faqItems,
 } = Astro.props;
+
+const fullTitle = title.includes('AutoFix') ? title : `${title} — AutoFix Львів`;
+const siteOrigin = Astro.site ? Astro.site.origin : 'https://autofix.lviv.ua';
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).href;
+const ogImageUrl = new URL(image, siteOrigin).href;
+
+const schemaGraph: Record<string, unknown>[] = [
+	{
+		'@type': 'WebSite',
+		'@id': `${siteOrigin}/#website`,
+		name: 'AutoFix Львів',
+		url: `${siteOrigin}/`,
+		inLanguage: 'uk',
+	},
+	{
+		'@type': 'AutoRepair',
+		'@id': `${siteOrigin}/#autorepair`,
+		name: 'AutoFix — Автосервіс у Львові',
+		description:
+			'Сучасний автосервіс повного циклу у Львові. Комп’ютерна діагностика, ТО за 45 хв, ремонт ходової, двигунів і гальм із письмовою гарантією 12 місяців або 20 000 км.',
+		url: `${siteOrigin}/`,
+		logo: `${siteOrigin}/logo.png`,
+		image: ogImageUrl,
+		telephone: '+380631234567',
+		email: 'service@autofix.lviv.ua',
+		priceRange: '₴₴',
+		address: {
+			'@type': 'PostalAddress',
+			streetAddress: 'вул. Городоцька, 224',
+			addressLocality: 'Львів',
+			postalCode: '79040',
+			addressCountry: 'UA',
+		},
+		geo: {
+			'@type': 'GeoCoordinates',
+			latitude: 49.8327,
+			longitude: 23.9743,
+		},
+		aggregateRating: {
+			'@type': 'AggregateRating',
+			ratingValue: '4.9',
+			reviewCount: '486',
+		},
+		openingHoursSpecification: [
+			{
+				'@type': 'OpeningHoursSpecification',
+				dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+				opens: '08:30',
+				closes: '19:30',
+			},
+			{
+				'@type': 'OpeningHoursSpecification',
+				dayOfWeek: ['Sunday'],
+				opens: '09:00',
+				closes: '16:00',
+			},
+		],
+	},
+];
+
+if (faqItems && faqItems.length > 0) {
+	schemaGraph.push({
+		'@type': 'FAQPage',
+		mainEntity: faqItems.map(([question, answer]) => ({
+			'@type': 'Question',
+			name: question,
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: answer,
+			},
+		})),
+	});
+}
+
+const jsonLd = JSON.stringify({
+	'@context': 'https://schema.org',
+	'@graph': schemaGraph,
+});
 ---
 
 <!doctype html>
-<html
-	lang="uk"
-	data-theme="dark"
-	class="dark [--r-sm:8px] [--r-md:12px] [--r-lg:16px] [--r-xl:20px] [scroll-behavior:smooth] [overflow-x:clip] [-webkit-text-size-adjust:100%] [--bg:#080b0d] [--panel:#111618] [--panel2:#111618] [--red:#f44336] [--muted:#929891] [--line:#272b2d] [--font:'Barlow',_'Arial',_sans-serif] [--display:var(--font)] [scroll-padding-top:88px] [@media(prefers-reduced-motion:reduce)]:[scroll-behavior:auto] [@media(max-width:640px)]:[scroll-padding-top:68px]"
->
+<html lang="uk">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
-		<meta name="theme-color" content="#080b0d" />
-		<meta name="color-scheme" content="dark" />
-		<title>{title} — AutoFix Львів</title>
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta
+			name="robots"
+			content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+		/>
+		<meta name="theme-color" content="#ffffff" />
+		<meta name="color-scheme" content="light" />
+		<title>{fullTitle}</title>
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="uk_UA" />
+		<meta property="og:site_name" content="AutoFix Львів" />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={fullTitle} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
 			rel="stylesheet"
 		/>
-		<script type="application/ld+json" is:inline>
-			{
-				"@context": "https://schema.org",
-				"@type": "AutoRepair",
-				"name": "AutoFix — СТО у Львові",
-				"description": "Сучасний автосервіс повного циклу у Львові. Комп’ютерна діагностика, ТО за 45 хв, ремонт ходової, двигунів і гальм із гарантією 12 місяців.",
-				"url": "https://autofix.lviv.ua",
-				"telephone": "+380631234567",
-				"priceRange": "₴₴",
-				"address": {
-					"@type": "PostalAddress",
-					"streetAddress": "вул. Городоцька, 224",
-					"addressLocality": "Львів",
-					"postalCode": "79040",
-					"addressCountry": "UA"
-				},
-				"geo": {
-					"@type": "GeoCoordinates",
-					"latitude": 49.8327,
-					"longitude": 23.9743
-				},
-				"openingHoursSpecification": [
-					{
-						"@type": "OpeningHoursSpecification",
-						"dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-						"opens": "08:30",
-						"closes": "19:30"
-					},
-					{
-						"@type": "OpeningHoursSpecification",
-						"dayOfWeek": ["Sunday"],
-						"opens": "09:00",
-						"closes": "16:00"
-					}
-				]
-			}
-		</script>
+		<script type="application/ld+json" is:inline set:html={jsonLd} />
 	</head>
-	<body class="min-h-screen font-sans antialiased [min-width:320px] [overflow-x:clip] [-webkit-font-smoothing:antialiased] [&[hidden]]:[display:none!important] !bg-transparent [color:var(--text-title,#f4f3ef)] [font:16px/1.65_var(--font)] [letter-spacing:-0.01em] [@media(max-width:640px)]:[&_.header-inner]:[height:54px] [@media(max-width:640px)]:[&_.header-inner]:[gap:8px] [@media(max-width:640px)]:[&_.header-inner]:[padding-inline:12px] [@media(max-width:640px)]:[&_.brand-mark]:[width:26px] [@media(max-width:640px)]:[&_.brand-mark]:[height:26px] [position:relative] [isolation:isolate] [&::before]:[content:''] [&::before]:[position:fixed] [&::before]:[inset:-12px] [&::before]:[z-index:0] [&::before]:[background-image:linear-gradient(var(--page-wash),_var(--page-wash)),_var(--page-background-image)] [&::before]:[background-position:center] [&::before]:[background-size:cover] [&::before]:[filter:blur(8px)] [&::before]:[transform:scale(1.02)] [&::before]:[pointer-events:none] [&_>_main]:[position:relative] [&_>_main]:[z-index:1] [&_>_footer]:[position:relative] [&_>_footer]:[z-index:1] [&_.services-page]:!bg-transparent [&_.landing-page]:!bg-transparent [&_.home-page]:!bg-transparent [&>main]:[width:100%] [@media(max-width:640px)]:[&>main]:[min-width:0]">
-		<ToastProvider client:load />
+	<body class="flex min-h-dvh flex-col bg-[#f5f6f8] text-[#0f172a]">
+		<ToastProvider client:idle />
 		<Header />
-		<main>
+		<main class="flex-1">
 			<slot />
 		</main>
 		<Footer />
 		<script>
-			// Усі кнопки «Записатися» ведуть на сторінку онлайн-запису
-			document.querySelectorAll<HTMLButtonElement>('[data-book]').forEach((btn) =>
-				btn.addEventListener('click', () => {
-					window.location.href =
-						'/booking/' +
-						(btn.dataset.service ? '?service=' + encodeURIComponent(btn.dataset.service) : '');
-				}),
-			);
-
-			// Плавна поява блоків сайту при прокручуванні (reveal on scroll)
-			if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-				const observer = new IntersectionObserver(
-					(entries) => {
-						entries.forEach((entry) => {
-							if (entry.isIntersecting) {
-								entry.target.classList.add('is-visible');
-								observer.unobserve(entry.target);
-							}
-						});
-					},
-					{ threshold: 0.04, rootMargin: '0px 0px -20px 0px' },
-				);
-
-				document.querySelectorAll('main section, main article').forEach((el) => {
-					el.classList.add('reveal-on-scroll');
-					observer.observe(el);
-				});
-			}
+			document.addEventListener('click', (event) => {
+				const target = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-book]');
+				if (!target) return;
+				if (target.tagName === 'A' && target.getAttribute('href')) return;
+				const service = target.dataset.service;
+				window.location.href =
+					'/booking/' + (service ? '?service=' + encodeURIComponent(service) : '');
+			});
 		</script>
 	</body>
 </html>

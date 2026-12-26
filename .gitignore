@@ -1,5 +1,26 @@
+# Dependencies & build output
 node_modules/
 dist/
 .astro/
 .wrangler/
+
+# Environment & secrets
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs & local files
+*.log
+*.local
+
+# Test & debug artifacts
+playwright-report/
+test-results/
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store

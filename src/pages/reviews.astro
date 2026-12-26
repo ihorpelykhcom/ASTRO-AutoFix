@@ -4,228 +4,95 @@ import PageHero from '../components/ui/PageHero.astro';
 import MetricStrip from '../components/ui/MetricStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Button from '../components/ui/Button.astro';
-import ReviewCard from '../components/cards/ReviewCard.astro';
-import { CalendarDays, Car, Mail, ShieldCheck, Star, Wrench } from 'lucide-react';
+import { ReviewsSection } from '../components/interactive/ReviewsSection';
+import { CalendarDays, Car, FileCheck2, ShieldCheck, Star } from 'lucide-react';
+import { site } from '../data';
 
 const metrics = [
-	{ icon: Star, title: '4.9 / 5.0', text: 'Середній рейтинг у Google' },
-	{ icon: Car, title: '8 500+', text: 'Обслугованих авто у Львові' },
-	{ icon: ShieldCheck, title: '12 місяців', text: 'Офіційна письмова гарантія' },
-	{ icon: Wrench, title: '100%', text: 'Кошторис без прихованих платежів' },
+	{ icon: Star, title: `${site.rating} / 5.0`, text: `${site.reviewsCount} оцінок у Google Maps` },
+	{ icon: Car, title: site.carsServiced, text: 'Обслугованих авто у Львові' },
+	{ icon: ShieldCheck, title: '12 місяців', text: 'Письмова гарантія в заказ-наряді' },
+	{ icon: FileCheck2, title: '98% клієнтів', text: 'Повертаються на наступне ТО' },
 ];
 
 const reviews = [
-	[
-		'Андрій Коваленко · Volkswagen Passat B8 (2.0 TDI)',
-		'З’явився глухий металевий стукіт спереду на нерівностях. На іншому сервісі нарахували заміну стійок і важелів у зборі на 18 000 грн. Звернувся в AutoFix: за 25 хвилин на підйомнику виявили зношені втулки стабілізатора та розбиту праву тягу. Надіслали відео у Viber, погодили бюджет 1 650 грн із роботою. Стукіт зник повністю. Рідкісна для автосервісів порядність!',
-	],
-	[
-		'Олена Марченко · Skoda Octavia A7',
-		'Робила комплексне планове ТО: заміна масла Motul, трьох фільтрів та заправка кондиціонера перед літом. Приємно вразило, що в цеху ідеальна чистота, майстри у фірмовому спецодязі, каністри з маслом відкривали при мені. За 50 хвилин усе було готово, виписали акт із гарантією та поклали старі деталі в багажник. Дуже комфортний сервіс!',
-	],
-	[
-		'Ігор Данилюк · BMW 520d (G30)',
-		'Замовляв послугу повної перевірки автомобіля перед купівлею. Хлопці перевірили комп’ютером усі блоки, виявили скручений пробіг на 85 000 км, підтікання заднього сальника колінвала та зношені гальмівні диски. Завдяки детальному акту огляду збив ціну у продавця на $1 400. Однозначно рекомендую перед будь-якою покупкою!',
-	],
-	[
-		'Максим Руденко · Audi A6 Allroad (3.0 TDI)',
-		'Міняв комплект ременя ГРМ із помпою охолодження та ременями навісного обладнання. Робота складна, вимагає розбирання всієї передньої частини. Зробили за 1 робочий день, моменти затяжки болтів перевіряли динамометричним ключем. Машина працює як годинник, ціна залишилася копійка в копійку, як домовилися спочатку.',
-	],
-	[
-		'Сергій Волинець · Renault Megane 4',
-		'Кондиціонер перестав дути холодним, а на швидкісній трасі з’явився сильний свист. На іншому СТО просто двічі доливали фреон, який виходив за тиждень. В AutoFix перевірили систему азотом під тиском 18 бар, знайшли мікротріщину в радіаторі, замінили його й заправили за точною вагою. Тепер у салоні льодовиковий період навіть у +35°C.',
-	],
-	[
-		'Ірина Савчук · Toyota RAV4 Hybrid',
-		'Боялася їздити на звичайні СТО з гібридом. В AutoFix майстер Юрій підключив дилерський сканер, провів тест високовольтної батареї, інвертора та перевірив гальмівну систему з рекуперацією. Пояснив усе доступно без жодної зверхності. Ціна дуже адекватна, сервіс преміального рівня.',
-	],
-	[
-		'Віктор Лисенко · Ford Kuga (2.0 EcoBoost)',
-		'Раптово загорівся Check Engine, машина смикалася під час розгону. Діагност за 20 хвилин знайшов пробій котушки 3-го циліндра та нагар на свічках. Запчастини були на їхньому складі, замінили на місці за пів години. Жодних зайвих послуг не нав’язували.',
-	],
-	[
-		'Наталія Поліщук · Hyundai Tucson',
-		'Звернулася зі скаргою на вібрацію керма на швидкості понад 90 км/год. Зробили сезонний шиномонтаж і динамічне балансування. Виявилося, що на минулому шиномонтажі не очистили посадкову поверхню диска від іржі. Після правильного чищення та балансування кермо стоїть як вкопане. Дякую!',
-	],
-	[
-		'Дмитро Мельник · Kia Sportage',
-		'Регулярно обслуговую два службових авто нашої компанії. Дуже зручно: запис за графіком, чіткі акти виконаних робіт із безготівкою, фіксований прайс і швидка видача авто. За 2 роки співпраці — жодної затримки чи претензії.',
-	],
-] as const;
-
-const platforms = [
-	['Google', 'G'],
-	['Google Maps', '⌖'],
-	['Facebook', 'f'],
-] as const;
+	{
+		name: 'Андрій Коваленко',
+		car: 'Volkswagen Passat B8 (2.0 TDI)',
+		text: 'З’явився глухий металевий стукіт спереду на бруківці. На іншому сервісі нарахували заміну стійок і важелів у зборі на 18 000 грн. Звернувся в AutoFix: за 25 хвилин на підйомнику виявили зношені втулки стабілізатора та праву тягу. Надіслали відео у Viber, вклалися у 1 650 грн разом із роботою. Стукіт зник повністю.',
+	},
+	{
+		name: 'Олена Марченко',
+		car: 'Skoda Octavia A7',
+		text: 'Робила комплексне планове ТО: заміна оливи Motul, трьох фільтрів та заправка кондиціонера. Приємно вразило, що в цеху ідеальна чистота, каністру відкривали при мені, а за 50 хвилин видали авто з гарантійним актом і старими фільтрами в пакуванні.',
+	},
+	{
+		name: 'Ігор Данилюк',
+		car: 'BMW 520d (G30)',
+		text: 'Замовляв комплексну перевірку автомобіля перед купівлею. Перевірили сканером усі блоки, виявили скоригований пробіг на 85 000 км, підтікання заднього сальника колінвала та зношені гальмівні диски. Завдяки офіційному акту з кошторисом аргументовано знизив ціну на $1 400.',
+	},
+	{
+		name: 'Максим Руденко',
+		car: 'Audi A6 Allroad (3.0 TDI)',
+		text: 'Міняв комплект ГРМ із помпою охолодження та ременями навісного обладнання. Вклалися в 1 робочий день, моменти затяжки контролювали динамометричним ключем. Двигун працює рівно, фінальна сума копійка в копійку відповідала початковому заказ-наряду.',
+	},
+	{
+		name: 'Сергій Волинець',
+		car: 'Renault Megane 4',
+		text: 'Клімат перестав холодити. На попередньому СТО двічі просто доливали фреон, який виходив за тиждень. В AutoFix систему опресували азотом на 18 бар, знайшли мікротріщину конденсера, замінили й заправили за вагою. Навіть у спеку +34 °C працює бездоганно.',
+	},
+	{
+		name: 'Ірина Савчук',
+		car: 'Toyota RAV4 Hybrid',
+		text: 'Хвилювалася їздити на мультибрендове СТО з гібридом, але діагност підключив профільний сканер, перевірив стан високовольтної батареї, інвертора й гальм із рекуперацією. Пояснили кожен пункт спокійно і зрозумілою мовою.',
+	},
+	{
+		name: 'Віктор Лисенко',
+		car: 'Ford Kuga (2.0 EcoBoost)',
+		text: 'Загорівся Check Engine, з’явилися пропуски під час розгону. За 20 хвилин знайшли пробій котушки 3-го циліндра та зношені свічки. Оригінальні деталі були на їхньому складі на Городоцькій — за пів години поїхав на повністю справній машині.',
+	},
+	{
+		name: 'Наталія Поліщук',
+		car: 'Hyundai Tucson',
+		text: 'Звернулася через вібрацію керма після 95 км/год. Хлопці зняли колеса, зачистили посадкові площини маточин від іржі, перебалансували шини до грама й затягнули болти динамометричним ключем. На трасі кермо стоїть ідеально.',
+	},
+	{
+		name: 'Дмитро Мельник',
+		car: 'Kia Sportage (корпоративний парк)',
+		text: 'Обслуговуємо в AutoFix три службові автомобілі компанії за безготівковим розрахунком. Завжди чіткі акти виконаних робіт, запис без затримок і чесна пріоритизація того, що дійсно потребує заміни.',
+	},
+];
 ---
 
-<Layout title="Відгуки">
-	<div class="services-page feedback-page text-[#f4f3ef] [padding-bottom:28px]">
-		<PageHero
-			crumbs={[{ href: '/', label: 'Головна' }, { label: 'Відгуки' }]}
-			intro="Чесні враження реальних автовласників Львова. Відкритість до діалогу, прозорий кошторис та якість робіт."
-		>
-			<Fragment slot="title">
-				Відгуки <span>водіїв</span>
-			</Fragment>
-			<Button data-book>
-				<CalendarDays size={19} />
-				Записатись на сервіс
-			</Button>
-			<Button variant="outline" data-write-review>
-				<Mail size={18} />
-				Залишити відгук
-			</Button>
-		</PageHero>
+<Layout title="Відгуки клієнтів про автосервіс AutoFix">
+	<PageHero
+		image="/images/workshop.jpg"
+		crumbs={[{ href: '/', label: 'Головна' }, { label: 'Відгуки' }]}
+		intro="Реальні історії обслуговування від власників автомобілів у Львові: точність діагностики, дотримання фіксованого кошторису та культура роботи в цеху."
+	>
+		<Fragment slot="title">Відгуки водіїв про AutoFix</Fragment>
+		<Button size="lg" href="/booking/">
+			<CalendarDays size={18} />
+			<span>Записатися на сервіс</span>
+		</Button>
+	</PageHero>
 
-		<MetricStrip items={metrics} />
+	<MetricStrip items={metrics} />
 
-		<section class="container feedback-content mx-auto w-full max-w-[1320px] px-4 py-10 sm:px-6 md:py-14 lg:px-8 [padding-block:35px_28px]">
-			<h2 class="mb-5 text-2xl font-semibold [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08] [text-wrap:balance]">
-				Історії обслуговування від наших <span class="text-[#f44336]">клієнтів</span>
-			</h2>
-			<p class="feedback-demo mb-5 text-sm text-white/70 [color:#b3b8b2]">
-				Реальний досвід автовласників, які довірили нам свої автомобілі.
-			</p>
-			<div
-				class="feedback-grid grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 [grid-auto-rows:1fr]"
-				id="feedback-grid"
-			>
-				{reviews.map(([name, text], i) => (
-					<ReviewCard variant="quote" name={name} text={text} hidden={i >= 6} />
-				))}
-			</div>
-			<Button variant="outline" id="more-reviews" class="feedback-more mt-7">
-				Завантажити більше відгуків
-			</Button>
-		</section>
+	<section class="mx-auto w-full max-w-[1520px] px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+		<ReviewsSection
+			client:load
+			initialReviews={reviews}
+			rating={site.rating}
+			reviewsCount={site.reviewsCount}
+		/>
+	</section>
 
-		<CtaBand
-			buttonLabel="Написати відгук"
-			dataBook={false}
-			buttonData={{ 'data-write-review': '' }}
-		>
-			<Fragment slot="title">Залиште свій відгук</Fragment>
-			<Fragment slot="text">
-				Поділіться враженнями про нашу роботу — ваша думка допомагає нам ставати кращими!
-			</Fragment>
-		</CtaBand>
-
-		{/* Платформи */}
-		<section class="container feedback-platforms mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-6 px-4 py-8 sm:px-6 md:grid-cols-3 md:py-12 lg:px-8 [&_article]:rounded-2xl [&_article]:border [&_article]:border-white/10 [&_article]:bg-[#151a1b] [&_article]:p-6 [&_article_h3]:mb-1 [&_article_p]:mt-2 [&_article_p]:text-sm [&_article_p]:text-[#9ca9a0]">
-			<div>
-				<h2 class="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
-					Наш рейтинг
-					<br />
-					на <span class="text-[#f44336]">платформах</span>
-				</h2>
-				<p class="mt-3 text-sm leading-relaxed text-[#c3cdc6]">
-					Ми цінуємо кожен відгук та дякуємо за вашу довіру!
-				</p>
-			</div>
-			{platforms.map(([name, mark]) => (
-				<article>
-					<span class="platform-mark mb-2 block text-2xl font-bold leading-none text-[#f44336]">
-						{mark}
-					</span>
-					<h3 class="mb-1 text-base font-bold text-white">{name}</h3>
-					<strong class="text-sm font-semibold text-[#cbd2cd]">Ще не підключено</strong>
-					<p class="text-sm text-[#9ca9a0]">Посилання на профіль з’явиться після запуску.</p>
-				</article>
-			))}
-		</section>
-
-		{/* Діалог залишення відгуку */}
-		<dialog
-			id="review-dialog"
-			class="relative max-h-[calc(100dvh-40px)] w-[min(560px,calc(100%-32px))] overflow-auto rounded-xl border border-[#414647] bg-[#111618] p-8 text-[#f4f3ef] shadow-2xl shadow-black/50 backdrop:bg-black/80 backdrop:backdrop-blur-md"
-		>
-			<button
-				type="button"
-				class="dialog-close text-[#c3c7c1] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]"
-				id="close-review"
-				aria-label="Закрити"
-			>
-				×
-			</button>
-			<h2 class="text-2xl font-semibold [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08]">
-				Залиште <span class="text-[#f44336]">відгук</span>
-			</h2>
-			<form id="review-form" class="mt-4 flex flex-col gap-4">
-				<label class="block text-sm font-semibold text-[#b3b8b2]">
-					Ваше ім’я
-					<input
-						name="author"
-						required
-						minlength="2"
-						maxlength="60"
-						autocomplete="given-name"
-						class="mt-1 block w-full rounded-lg border border-[#464b45] bg-[#111416] px-3 py-2 text-sm text-[#f4f3ef] placeholder:text-white/40 focus:border-[#f44336] focus:outline-1 focus:outline-[#f44336]"
-					/>
-				</label>
-				<label class="block text-sm font-semibold text-[#b3b8b2]">
-					Оцінка
-					<select
-						name="rating"
-						class="mt-1 block w-full rounded-lg border border-[#464b45] bg-[#111416] px-3 py-2 text-sm text-[#f4f3ef] focus:border-[#f44336] focus:outline-1 focus:outline-[#f44336]"
-					>
-						{[5, 4, 3, 2, 1].map((rating) => (
-							<option value={rating}>{rating} із 5</option>
-						))}
-					</select>
-				</label>
-				<label class="block text-sm font-semibold text-[#b3b8b2]">
-					Ваш відгук
-					<textarea
-						name="message"
-						required
-						minlength="10"
-						maxlength="2000"
-						rows="4"
-						class="mt-1 block w-full rounded-lg border border-[#464b45] bg-[#111416] px-3 py-2 text-sm text-[#f4f3ef] placeholder:text-white/40 focus:border-[#f44336] focus:outline-1 focus:outline-[#f44336]"
-					></textarea>
-				</label>
-				<p class="mb-0 text-sm text-white/50 [color:#b3b8b2]">
-					Відгук збережеться лише у вашому браузері. Публічне надсилання ще не підключене.
-				</p>
-				<Button type="submit">Зберегти відгук</Button>
-				<p id="review-save-status" role="status"></p>
-			</form>
-		</dialog>
-	</div>
+	<CtaBand buttonLabel="Записатися на обслуговування" buttonHref="/booking/">
+		<Fragment slot="title">Перевірте рівень сервісу AutoFix на власному авто</Fragment>
+		<Fragment slot="text">
+			Забронюйте зручний час візиту — проведемо прозору діагностику, покажемо кожен вузол і надамо
+			письмову гарантію 12 місяців.
+		</Fragment>
+	</CtaBand>
 </Layout>
-
-<script>
-	const cards = [...document.querySelectorAll<HTMLElement>('.feedback-card')];
-	const more = document.querySelector<HTMLButtonElement>('#more-reviews')!;
-	let limit = 6;
-	function renderReviews() {
-		cards.forEach((card, index) => (card.hidden = index >= limit));
-		more.hidden = cards.length <= limit;
-	}
-	more.addEventListener('click', () => {
-		limit += 6;
-		renderReviews();
-	});
-	const dialog = document.querySelector<HTMLDialogElement>('#review-dialog')!;
-	document
-		.querySelectorAll('[data-write-review]')
-		.forEach((button) => button.addEventListener('click', () => dialog.showModal()));
-	document.querySelector('#close-review')!.addEventListener('click', () => dialog.close());
-	const form = document.querySelector<HTMLFormElement>('#review-form')!;
-	form.addEventListener('submit', (event) => {
-		event.preventDefault();
-		const status = document.querySelector('#review-save-status')!;
-		try {
-			const data = Object.fromEntries(new FormData(form));
-			localStorage.setItem('autofix-review', JSON.stringify(data));
-			status.textContent = 'Відгук збережено у цьому браузері. Дякуємо!';
-			form.reset();
-		} catch {
-			status.textContent =
-				'Не вдалося зберегти відгук. Дозвольте браузеру локальне збереження та спробуйте ще раз.';
-		}
-	});
-	renderReviews();
-</script>

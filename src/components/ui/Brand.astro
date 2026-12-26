@@ -1,29 +1,38 @@
 ---
-/** Логотип AutoFix: SVG-знак + назва. tagline — підпис у футері. */
 interface Props {
 	tagline?: boolean;
+	inverted?: boolean;
 }
-const { tagline = false } = Astro.props;
+const { tagline = false, inverted = false } = Astro.props;
 ---
 
 <a
-	class="brand flex shrink-0 items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]"
+	class="group inline-flex shrink-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b91c1c]"
 	href="/"
-	aria-label="AutoFix — головна"
+	aria-label="AutoFix — на головну"
 >
-	<svg
-		viewBox="0 0 48 48"
-		class="brand-mark h-8 w-8 text-[#f44336] [flex-shrink:0] md:h-9 md:w-9 [&_.lucide]:[stroke-width:1.6]"
-		fill="none"
-	>
-		<path
-			d="M42 6C23 3 5 19 7 35L36 17 20 38 7 35m13 3 16-5 6-17-19 9"
-			stroke="currentColor"
-			stroke-width="2.2"
-		></path>
-	</svg>
-	<span class="text-base font-bold tracking-[-0.06em]">
-		Auto<span class="autofix-accent [color:#f44336]">Fix</span>
-		{tagline && <small class="ml-2">СТО · ДІАГНОСТИКА · РЕМОНТ</small>}
+	<img
+		src={inverted ? '/logo-light.png' : '/logo.png'}
+		alt=""
+		width="36"
+		height="36"
+		class="size-9 shrink-0 object-contain transition-transform duration-150 group-hover:scale-105"
+	/>
+	<span class="flex flex-col">
+		<span
+			class:list={[
+				'text-xl font-extrabold leading-none tracking-[-0.03em]',
+				inverted ? 'text-white' : 'text-[#0f172a]',
+			]}
+		>
+			Auto<span class={inverted ? 'text-[#f87171]' : 'text-[#b91c1c]'}>Fix</span>
+		</span>
+		{tagline && (
+			<small
+				class:list={['mt-1 text-xs font-medium', inverted ? 'text-slate-400' : 'text-[#64748b]']}
+			>
+				СТО повного циклу · Городоцька, 224
+			</small>
+		)}
 	</span>
 </a>

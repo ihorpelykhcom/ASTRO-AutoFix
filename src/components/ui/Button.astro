@@ -1,11 +1,9 @@
 ---
-/**
- * Єдина кнопка сайту. Рендерить <a> при переданому href, інакше <button>.
- * Підтримує тактильний відгук (active:scale-[0.97]) та доступний hit target.
- */
+import { buttonVariants } from './button';
+
 interface Props {
-	variant?: 'primary' | 'outline' | 'soft';
-	size?: 'md' | 'sm';
+	variant?: 'primary' | 'outline' | 'soft' | 'ghost' | 'white';
+	size?: 'lg' | 'md' | 'sm';
 	href?: string;
 	type?: 'button' | 'submit';
 	class?: string;
@@ -21,25 +19,7 @@ const {
 	...rest
 } = Astro.props;
 
-const base =
-	'button inline-flex min-h-[44px] cursor-pointer select-none items-center justify-center whitespace-normal rounded-xl border font-bold transition duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]';
-
-const variants = {
-	primary:
-		'gap-2.5 border-[#f44336] bg-[#f44336] px-5 py-2.5 text-sm leading-normal text-[#170f0f] shadow-sm hover:border-[#ff5252] hover:bg-[#ff5252]',
-	outline:
-		'gap-2.5 border-white/25 bg-white/[0.03] px-5 py-2.5 text-sm leading-normal text-[#f4f3ef] hover:border-[#f44336] hover:bg-white/[0.08] hover:text-white',
-	soft: 'gap-2.5 rounded-xl border-white/20 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold leading-normal text-white hover:border-[#f44336] hover:bg-white/[0.08]',
-};
-
-const classes = [
-	base,
-	variants[variant],
-	variant !== 'soft' && size === 'sm' ? '!min-h-[38px] gap-2 px-3.5 py-1.5 text-xs' : '',
-	className,
-]
-	.filter(Boolean)
-	.join(' ');
+const classes = buttonVariants({ variant, size, className });
 
 const Tag = href ? 'a' : 'button';
 const tagProps = href ? { href } : { type };

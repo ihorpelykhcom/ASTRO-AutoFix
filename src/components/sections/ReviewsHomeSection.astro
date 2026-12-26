@@ -1,0 +1,17 @@
+---
+import Section from '../ui/Section.astro';
+import ReviewCard from '../cards/ReviewCard.astro';
+import { reviews } from '../../data/home';
+---
+
+<Section
+	subtitle="Реальні враження власників авто у Львові про точність діагностики, чистоту в ремзоні та чесний прайс."
+	link={{ href: '/reviews/', label: 'Читати всі відгуки' }}
+>
+	<Fragment slot="title">Що кажуть наші клієнти</Fragment>
+	<div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+		{reviews.map((review) => (
+			<ReviewCard {...review} />
+		))}
+	</div>
+</Section>

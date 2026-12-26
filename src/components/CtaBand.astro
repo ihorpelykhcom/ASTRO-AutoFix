@@ -1,16 +1,14 @@
 ---
-/**
- * Фінальний CTA-банер сторінки: заголовок + текст + кнопка дії.
- * Заголовок і текст — слоти (щоб вставляти акцентні <span> та <br>).
- */
+import { CalendarDays, Phone } from 'lucide-react';
 import Button from './ui/Button.astro';
+import { site } from '../data';
 
 interface Props {
 	buttonLabel: string;
 	buttonHref?: string;
 	dataBook?: boolean;
 	dataService?: string;
-	/** Додаткові data-* атрибути кнопки (наприклад data-write-review) */
+	showPhone?: boolean;
 	buttonData?: Record<string, string | undefined>;
 	class?: string;
 }
@@ -20,31 +18,45 @@ const {
 	buttonHref,
 	dataBook = true,
 	dataService,
+	showPhone = true,
 	buttonData = {},
 	class: className,
 } = Astro.props;
 ---
 
-<section
-	class:list={['container mx-auto my-8 w-full max-w-[1320px] px-4 sm:px-6 lg:px-8', className]}
->
-	<div class="catalog-consultation flex w-full flex-col items-start justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-6 sm:flex-row sm:items-center sm:gap-8 sm:px-6">
-		<div class="max-w-xl">
-			<h2 class="mb-2 text-2xl font-semibold leading-tight tracking-tight text-white [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08] [text-wrap:balance] [&_span]:[color:var(--red)]">
-				<slot name="title" />
-			</h2>
-			<p class="mb-0 text-sm leading-6 text-white/60 [color:#b3b8b2]">
-				<slot name="text" />
-			</p>
+<section class:list={['mx-auto my-10 w-full max-w-[1520px] px-4 sm:px-6 lg:px-8', className]}>
+	<div class="rounded-3xl bg-[#b91c1c] p-7 text-white sm:p-10 lg:p-12">
+		<div class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center lg:gap-10">
+			<div class="max-w-2xl">
+				<h2 class="text-2xl font-extrabold tracking-[-0.02em] text-white sm:text-3xl">
+					<slot name="title" />
+				</h2>
+				<p class="mt-2.5 text-sm leading-relaxed text-red-100 sm:text-base">
+					<slot name="text" />
+				</p>
+			</div>
+			<div class="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+				<Button
+					variant="white"
+					size="lg"
+					href={buttonHref}
+					data-book={!buttonHref && dataBook ? '' : undefined}
+					data-service={dataService}
+					{...buttonData}
+				>
+					<CalendarDays size={18} />
+					<span>{buttonLabel}</span>
+				</Button>
+				{showPhone && (
+					<a
+						href={site.phoneHref}
+						class="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-white/15 px-5 py-3 text-sm font-bold tabular-nums text-white transition-colors hover:bg-white/25 sm:text-base"
+					>
+						<Phone size={17} />
+						<span>{site.phone}</span>
+					</a>
+				)}
+			</div>
 		</div>
-		<Button
-			href={buttonHref}
-			data-book={dataBook ? '' : undefined}
-			data-service={dataService}
-			{...buttonData}
-			class="shrink-0 sm:w-auto"
-		>
-			{buttonLabel}
-		</Button>
 	</div>
 </section>

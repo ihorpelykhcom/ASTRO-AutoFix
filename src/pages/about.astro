@@ -2,225 +2,210 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import MetricStrip from '../components/ui/MetricStrip.astro';
+import Section from '../components/ui/Section.astro';
 import Button from '../components/ui/Button.astro';
 import TeamCard from '../components/cards/TeamCard.astro';
+import CtaBand from '../components/CtaBand.astro';
 import {
 	CalendarDays,
 	Car,
 	Check,
 	Clock,
 	Cog,
+	FileCheck2,
 	Phone,
-	Play,
 	ShieldCheck,
+	Video,
 	Wrench,
 } from 'lucide-react';
+import { site } from '../data';
 
 const metrics = [
-	{ icon: Car, title: '8 500+', text: 'обслугованих авто з 2018 р.' },
-	{ icon: Clock, title: '45 хв.', text: 'середній час планового ТО' },
-	{ icon: Wrench, title: '100%', text: 'узгодження робіт до старту' },
-	{ icon: ShieldCheck, title: '12 міс.', text: 'офіційна письмова гарантія' },
+	{ icon: Car, title: site.carsServiced, text: 'Обслугованих авто у Львові з 2018 р.' },
+	{ icon: Wrench, title: '6 постів', text: 'Гідропідйомники, 3D-стенд та пост діагностики' },
+	{ icon: Clock, title: '45 хвилин', text: 'Середній час регламентного ТО' },
+	{ icon: ShieldCheck, title: '12 місяців', text: 'Офіційна письмова гарантія' },
 ];
 
-const values = [
+const principles = [
 	{
-		title: '100% фіксований кошторис',
-		text: 'Сума в заказ-наряді узгоджується до початку робіт. Жодної зайвої копійки в фінальному чеку.',
+		icon: FileCheck2,
+		title: 'Фіксований кошторис у заказ-наряді',
+		text: 'Сума узгоджується до того, як автомобіль заїжджає на ремонт. Жодної непередбаченої гривні у фінальному акті.',
 	},
 	{
-		title: 'Відеозвіт дефектів у месенджер',
-		text: 'Знімаємо на відео виявлені люфти й течі, надсилаємо у Viber/Telegram до того, як розпочати заміну.',
+		icon: Video,
+		title: 'Відеофіксація кожного дефекту',
+		text: 'Надсилаємо у Telegram або Viber наочне відео люфтів, підтікань чи зносу колодок перед рішенням про заміну.',
 	},
 	{
-		title: 'Офіційна гарантія 12 місяців',
-		text: 'Письмові гарантійні зобов’язання або 20 000 км пробігу на всі виконані роботи та придбані в нас деталі.',
+		icon: ShieldCheck,
+		title: 'Письмова гарантія 12 міс. або 20 000 км',
+		text: 'Несемо повну відповідальність як за роботу майстрів, так і за запчастини з нашого складу.',
 	},
 	{
-		title: 'Пунктуальність хвилина в хвилину',
-		text: 'Віддаємо справний автомобіль точно в узгоджений термін. Затримка з нашої вини — знижка 15% на послуги.',
+		icon: Clock,
+		title: 'Фінансовий захист вашого часу',
+		text: 'Дотримуємося узгодженого графіка видачі авто. Якщо затримаємо видачу більш ніж на 30 хв із нашої вини — знижка 15%.',
 	},
 	{
-		title: 'Сертифіковані запчастини',
-		text: 'Власний склад оригінальних деталей і перевірених брендів (Bosch, Lemförder, Brembo, Motul) без націнок.',
+		icon: Cog,
+		title: 'Власний склад перевірених брендів',
+		text: 'Прямі поставки від офіційних імпортерів Bosch, Lemförder, Sachs, Brembo, Mann, Mahle та Motul без підробок.',
+	},
+	{
+		icon: Check,
+		title: 'Відкритий доступ у ремзону',
+		text: 'Ви можете особисто оглянути авто під підйомником разом із майстром або відпочити в клієнтській лаунж-зоні.',
 	},
 ];
 
 const team = [
 	{
 		name: 'Олександр Мельник',
+		role: 'Керівник автосервісу',
+		experience: '14 років досвіду',
 		description:
-			'Керівник сервісу · 14 років досвіду в авторемонті, організація процесів і контроль якості',
+			'Організація сервісних процесів, вихідний технічний контроль якості та робота з корпоративними автопарками.',
 		image: 'team-manager',
-		icon: Phone,
+		icon: ShieldCheck,
 	},
 	{
 		name: 'Тарас Коваль',
+		role: 'Провідний моторист',
+		experience: '11 років досвіду',
 		description:
-			'Провідний моторист · спеціаліст з двигунів VAG, BMW, PSA та Ford. Досвід понад 11 років',
+			'Спеціаліст із ремонту двигунів та систем ГРМ концернів VAG, BMW, Mercedes-Benz, Ford і PSA.',
 		image: 'team-mechanic',
 		icon: Wrench,
 	},
 	{
 		name: 'Юлія Бойко',
+		role: 'Інженер-діагност, автоелектрик',
+		experience: '9 років досвіду',
 		description:
-			'Автоелектрик-діагност · дилерські сканери, ендоскопія двигунів, ремонт складних CAN-мереж',
+			'Дилерська комп’ютерна діагностика, осцилографічний аналіз CAN/LIN-мереж, відеоендоскопія та електроніка.',
 		image: 'team-diagnostic',
 		icon: Cog,
 	},
 	{
 		name: 'Михайло Гринів',
-		description: 'Майстер ходової та кермового керування · 3D-розвал сходження, реставрація гальм',
+		role: 'Майстер ходової та 3D-розвалу',
+		experience: '10 років досвіду',
+		description:
+			'Дефектовка підвіски, реставрація гальмівної гідравліки та точне виставлення кутів коліс на 3D-стенді Hunter.',
 		image: 'team-suspension',
 		icon: Car,
 	},
 ];
-
-const guarantees = [
-	{ icon: Check, title: 'Офіційний акт', text: 'із фіксацією робіт і пробігу' },
-	{ icon: Wrench, title: 'Старі деталі в авто', text: 'демонструємо причину зносу' },
-	{ icon: ShieldCheck, title: '12 місяців гарантії', text: 'або 20 000 км на все' },
-];
 ---
 
-<Layout title="Про нас">
-	<div class="services-page about-page text-[#f4f3ef] [&_h2_span]:[color:#f44336] [padding-bottom:28px]">
-		<PageHero
-			imagePosition="object-[65%_center] brightness-90"
-			crumbs={[{ href: '/', label: 'Головна' }, { label: 'Про нас' }]}
-			intro="Чесний автосервіс у Львові, що поєднує сучасне дилерське обладнання, фіксований кошторис та офіційну гарантію 12 місяців."
-		>
-			<Fragment slot="title">
-				Про <span>AutoFix</span>
-			</Fragment>
-			<Button data-book>
-				<CalendarDays size={19} />
-				Записатись на сервіс
-			</Button>
-			<Button variant="outline" href="#our-story">
-				<Play size={17} />
-				Наша історія
-			</Button>
-		</PageHero>
+<Layout title="Про автосервіс AutoFix">
+	<PageHero
+		image="/images/workshop.jpg"
+		crumbs={[{ href: '/', label: 'Головна' }, { label: 'Про сервіс' }]}
+		intro="Ми побудували AutoFix у Львові як інженерний автосервіс нового покоління: із дилерським обладнанням, чистою ремзоною, зрозумілою комунікацією та повною фінансовою прозорістю."
+	>
+		<Fragment slot="title">Про автосервіс AutoFix Львів</Fragment>
+		<Button size="lg" href="/booking/">
+			<CalendarDays size={18} />
+			<span>Записатися на візит</span>
+		</Button>
+		<Button variant="outline" size="lg" href="/contacts/">
+			<Phone size={17} />
+			<span>Контакти та маршрут</span>
+		</Button>
+	</PageHero>
 
-		<MetricStrip items={metrics} aria-label="Наш підхід" />
+	<MetricStrip items={metrics} aria-label="Показники сервісу" />
 
-		<section
-			class="container about-story mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-7 px-4 py-12 sm:px-6 md:grid-cols-[0.9fr_1.1fr] md:gap-10 md:py-16 lg:gap-14 lg:px-8"
-			id="our-story"
-		>
-			<div class="about-story-copy max-w-xl">
-				<span class="mb-4 inline-flex items-center gap-2 font-bold uppercase tracking-[0.16em] text-[#f44336]">
-					<span class="h-px w-7 bg-[#f44336]"></span>НАША ІСТОРІЯ
-				</span>
-				<h2 class="mb-5 text-2xl font-semibold leading-[1.08] tracking-tight [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08] [text-wrap:balance]">
-					Автосервіс, створений <span>для людей</span>
-				</h2>
-				<p class="mb-4 text-base leading-7 text-white/85 [color:#b3b8b2]">
-					AutoFix розпочав роботу у 2018 році з простої ідеї: створити автосервіс у Львові, де
-					автовласникам не доводиться хвилюватися через нав’язані послуги чи раптове подвоєння ціни
-					в чеку.
-				</p>
-				<p class="mb-7 text-sm leading-7 text-white/60 [color:#b3b8b2]">
-					Ми інвестували в німецькі діагностичні сканери, підйомники з регулюванням геометрії та
-					власний склад сертифікованих запчастин. Наші майстри мають від 8 років практичного
-					досвіду, а кожну виявлену проблему ми обов’язково показуємо власнику на відео перед тим,
-					як братися за ремонт.
-				</p>
-				<Button variant="soft" href="#our-values">
-					Принципи нашої роботи
-				</Button>
-			</div>
-			<div class="about-story-visual relative h-64 overflow-hidden rounded-2xl border border-white/10 sm:h-80 md:h-[420px]">
-				<img
-					class="h-full w-full object-cover object-[65%_center] brightness-90 [display:block] [width:100%] [object-fit:cover]"
-					src="/images/hero.jpg"
-					alt="Автомобіль у робочій зоні майстерні"
-					loading="lazy"
-				/>
-				<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080b0d]/45 via-transparent to-transparent"></div>
-				<span class="absolute bottom-4 left-4 rounded-lg border border-white/15 bg-[#080b0d]/65 px-3 py-2 text-sm font-medium text-white/85 backdrop-blur-sm">
-					Турбота про кожну деталь
-				</span>
-			</div>
-		</section>
+	<section class="mx-auto w-full max-w-[1520px] px-4 py-12 sm:px-6 md:py-18 lg:px-8">
+		<div class="surface-card p-6 sm:p-10">
+			<div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+				<div>
+					<h2 class="text-2xl font-extrabold tracking-[-0.02em] text-[#0f172a] sm:text-3xl">
+						Інженерна точність замість заміни деталей навмання
+					</h2>
+					<p class="mt-4 text-base leading-relaxed text-[#475569]">
+						AutoFix розпочав роботу у Львові у 2018 році з чіткої мети — дати водіям альтернативу
+						між переоціненими офіційними дилерами з чергами на три тижні та гаражним ремонтом без
+						жодних гарантій.
+					</p>
+					<p class="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
+						Наш комплекс на вул. Городоцькій, 224 оснащений 6 сервісними постами, каліброваним
+						3D-стендом розвалу-сходження Hunter, італійською кліматичною станцією, гідравлічними
+						пресами з наборами оправок та профільними сканерами для європейських, японських,
+						корейських і американських авто.
+					</p>
 
-		<section
-			class="container about-values mx-auto w-full max-w-[1320px] px-4 py-10 sm:px-6 md:py-16 lg:px-8"
-			id="our-values"
-		>
-			<h2 class="mb-7 text-2xl font-semibold tracking-tight [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08] [text-wrap:balance]">
-				Чому <span>обирають</span> нас?
-			</h2>
-			<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-				{values.map(({ title, text }) => (
-					<article class="about-value-item flex flex-col items-start rounded-xl border border-white/10 bg-white/[0.025] p-4 sm:p-5">
-						<h3 class="mb-3 text-base font-semibold leading-snug [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08]">
-							{title}
-						</h3>
-						<p class="mb-0 text-sm leading-5 text-white/60 [color:#b3b8b2]">{text}</p>
-					</article>
-				))}
-			</div>
-		</section>
-
-		<section class="container about-team mx-auto w-full max-w-[1320px] px-4 py-10 sm:px-6 md:py-16 lg:px-8">
-			<div class="about-section-title mb-6 flex items-center justify-between gap-4">
-				<h2 class="mb-0 text-2xl font-semibold tracking-tight [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08] [text-wrap:balance]">
-					Наша <span>команда</span>
-				</h2>
-				<Button variant="outline" href="/contacts/">
-					Зв’язатися
-				</Button>
-			</div>
-			<div class="about-team-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-				{team.map((member) => (
-					<TeamCard {...member} />
-				))}
-			</div>
-		</section>
-
-		<section class="container about-guarantees mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1fr_1.4fr] md:py-16 lg:px-8">
-			<div>
-				<h2 class="mb-4 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-					Офіційні <span class="text-[#f44336]">гарантії</span> та стандарти
-				</h2>
-				<p class="mb-0 max-w-xl text-sm leading-relaxed text-[#b3b8b2]">
-					Кожен ремонт супроводжується офіційним заказ-нарядом, чеком та гарантійним талоном. Ми
-					відкриті до присутності в ремзоні та повної перевірки замінених деталей.
-				</p>
-			</div>
-			<div class="about-guarantee-items grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-				{guarantees.map(({ icon: Icon, title, text }) => (
-					<article class="flex flex-col justify-between gap-3.5 rounded-2xl border border-white/10 bg-[#111618] p-5 transition duration-200 hover:border-[#f44336]/40 hover:-translate-y-0.5">
-						<span class="flex size-11 shrink-0 items-center justify-center rounded-xl border border-[#f44336]/25 bg-[#f44336]/10 text-[#f44336]">
-							<Icon size={20} />
-						</span>
-						<div>
-							<h3 class="text-sm font-bold leading-snug text-white">{title}</h3>
-							<p class="mt-1 text-xs leading-relaxed text-[#b3b8b2]">{text}</p>
+					<div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+						<div class="rounded-2xl bg-[#f5f6f8] p-4">
+							<strong class="block text-xl font-extrabold text-[#b91c1c]">24 пункти</strong>
+							<span class="mt-0.5 block text-xs font-medium text-[#64748b]">
+								Чек-лист огляду на ТО
+							</span>
 						</div>
+						<div class="rounded-2xl bg-[#f5f6f8] p-4">
+							<strong class="block text-xl font-extrabold text-[#b91c1c]">20 000 км</strong>
+							<span class="mt-0.5 block text-xs font-medium text-[#64748b]">
+								Гарантійний пробіг
+							</span>
+						</div>
+						<div class="col-span-2 rounded-2xl bg-[#f5f6f8] p-4 sm:col-span-1">
+							<strong class="block text-xl font-extrabold text-[#b91c1c]">4.9 / 5.0</strong>
+							<span class="mt-0.5 block text-xs font-medium text-[#64748b]">
+								{site.reviewsCount} відгуків
+							</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="relative aspect-[16/11] w-full overflow-hidden rounded-3xl bg-[#eceff3] shadow-md">
+					<img
+						class="h-full w-full object-cover"
+						src="/images/hero.jpg"
+						alt="Інтер’єр та підйомники автосервісу AutoFix у Львові"
+						loading="lazy"
+					/>
+					<div class="absolute bottom-4 left-4 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-[#0f172a] shadow-sm backdrop-blur-md">
+						м. Львів, вул. Городоцька, 224
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="rounded-[32px] bg-white py-4 sm:rounded-[40px]">
+		<Section subtitle="Шість незмінних стандартів, за якими ми працюємо з кожним автомобілем.">
+			<Fragment slot="title">Чому нам довіряють постійні клієнти</Fragment>
+			<div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+				{principles.map(({ icon: Icon, title, text }) => (
+					<article class="flex flex-col items-start rounded-3xl bg-[#f5f6f8] p-6 sm:p-7">
+						<span class="mb-4 flex size-12 items-center justify-center rounded-2xl bg-white text-[#b91c1c] shadow-xs">
+							<Icon size={21} />
+						</span>
+						<h3 class="mb-2 text-lg font-extrabold text-[#0f172a]">{title}</h3>
+						<p class="text-sm leading-relaxed text-[#475569]">{text}</p>
 					</article>
 				))}
 			</div>
-		</section>
+		</Section>
+	</section>
 
-		<section class="container mx-auto my-10 w-full max-w-[1320px] px-4 sm:px-6 md:my-16 lg:px-8">
-			<div class="about-final grid w-full grid-cols-1 items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-6 sm:px-6 md:grid-cols-[1fr_1fr_auto] md:items-center md:gap-8">
-				<h2 class="mb-0 text-2xl font-semibold leading-tight [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08] [text-wrap:balance]">
-					Потрібен чесний ремонт
-					<br />
-					<span>без зайвих витрат?</span>
-				</h2>
-				<p class="mb-0 text-sm leading-6 text-white/65 [color:#b3b8b2]">
-					Запишіться на діагностику чи ТО — підберемо зручний час, назвемо точну вартість і приймемо
-					без черги.
-				</p>
-				<Button data-book class="w-full md:w-auto">
-					<CalendarDays size={19} />
-					Записатись на сервіс
-				</Button>
-			</div>
-		</section>
-	</div>
+	<Section subtitle="Майстри з профільною спеціалізацією та практичним досвідом від 9 до 14 років.">
+		<Fragment slot="title">Команда спеціалістів AutoFix</Fragment>
+		<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+			{team.map((member) => (
+				<TeamCard {...member} />
+			))}
+		</div>
+	</Section>
+
+	<CtaBand buttonLabel="Записатися на сервіс" buttonHref="/booking/">
+		<Fragment slot="title">Переконайтеся у якості сервісу на власному досвіді</Fragment>
+		<Fragment slot="text">
+			Запишіться на планове ТО або діагностику — покажемо ремзону, проведемо огляд разом із вами та
+			зафіксуємо чесний кошторис.
+		</Fragment>
+	</CtaBand>
 </Layout>

@@ -1,91 +1,90 @@
 ---
-/**
- * Картка відгуку.
- * variant="avatar" — аватар-ініціали, зірки біля імені (головна);
- * variant="quote"  — зірки зверху, ім'я у футері (сторінка Відгуки).
- */
+import { CheckCircle2, Star } from 'lucide-react';
+
 interface Props {
 	name: string;
+	car?: string;
+	date?: string;
 	text: string;
 	initials?: string;
 	variant?: 'avatar' | 'quote';
 	hidden?: boolean;
 	class?: string;
+	[key: string]: unknown;
 }
 
-const { name, text, initials, variant = 'avatar', hidden, class: className, ...rest } = Astro.props;
+const {
+	name,
+	car,
+	date,
+	text,
+	initials,
+	variant = 'avatar',
+	hidden,
+	class: className,
+	...rest
+} = Astro.props;
+
+let parsedName = name;
+let parsedCar = car;
+if (!parsedCar && name.includes('·')) {
+	const [n, c] = name.split('·').map((s) => s.trim());
+	parsedName = n;
+	parsedCar = c;
+} else if (!parsedCar && name.includes('(')) {
+	const match = name.match(/^([^(]+)\(([^)]+)\)$/);
+	if (match) {
+		parsedName = match[1].trim();
+		parsedCar = match[2].trim();
+	}
+}
 
 function getInitials(str: string): string {
-	if (!str) return 'AF';
 	const words = str.trim().split(/\s+/).filter(Boolean);
 	if (words.length === 0) return 'AF';
-	if (words.length === 1) {
-		const first = Array.from(words[0])[0] || 'A';
-		return first.toUpperCase();
-	}
-	const first = Array.from(words[0])[0] || '';
-	const second = Array.from(words[1])[0] || '';
-	return (first + second).toUpperCase();
+	if (words.length === 1) return (Array.from(words[0])[0] || 'A').toUpperCase();
+	return ((Array.from(words[0])[0] || '') + (Array.from(words[1])[0] || '')).toUpperCase();
 }
 
-const computedInitials = initials ?? getInitials(name);
+const computedInitials = initials ?? getInitials(parsedName);
 ---
 
-{variant === 'avatar' ? (
-	<article
-		class:list={[
-			'flex flex-col justify-between rounded-2xl border border-white/10 bg-[#111618] p-5 transition hover:border-[#f44336]/40 sm:p-6',
-			className,
-		]}
-		{...rest}
-	>
-		<div>
-			<div class="mb-4 flex items-center gap-3">
-				<span class="flex size-11 shrink-0 select-none items-center justify-center rounded-full border border-white/15 bg-[#171b1d] text-sm font-bold text-white">
-					{computedInitials}
-				</span>
-				<div class="min-w-0 flex-1">
-					<h3 class="truncate text-sm font-bold leading-snug text-white" title={name}>
-						{name}
-					</h3>
-					<span
-						class="mt-1 block text-sm leading-none tracking-widest text-[#f44336]"
-						aria-label="5 із 5 зірок"
-					>
-						★★★★★
-					</span>
-				</div>
+<article
+	hidden={hidden}
+	class:list={[
+		'surface-card flex flex-col justify-between p-6 sm:p-7',
+		variant === 'quote' && 'feedback-card',
+		className,
+	]}
+	{...rest}
+>
+	<div>
+		<div class="mb-4 flex items-center justify-between gap-3">
+			<div class="flex items-center gap-1" aria-label="Оцінка 5 із 5">
+				{Array.from({ length: 5 }).map(() => (
+					<Star size={16} className="fill-amber-400 text-amber-400" />
+				))}
 			</div>
-			<p class="mb-0 text-sm leading-relaxed text-[#dce4de]">“{text}”</p>
-		</div>
-	</article>
-) : (
-	<article
-		class:list={[
-			'feedback-card flex min-h-[220px] flex-col rounded-2xl border border-white/10 bg-white/[0.035] p-6 transition hover:border-[#f44336]/40',
-			className,
-		]}
-		hidden={hidden}
-		{...rest}
-	>
-		<div class="flex items-center justify-between gap-4">
-			<span
-				class="text-base leading-none tracking-[0.08em] text-[#f44336]"
-				aria-label="5 із 5 зірок"
-			>
-				★★★★★
+			<span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
+				<CheckCircle2 size={13} className="text-emerald-600" />
+				<span>Підтверджено</span>
 			</span>
 		</div>
-		<blockquote class="mt-5 flex-1 text-sm leading-6 text-white/80 [color:#e0e5e1] [line-height:1.6] [margin:20px_0_24px]">
-			“{text}”
-		</blockquote>
-		<footer class="mt-auto border-t border-white/10 pt-4">
-			<h3
-				class="m-0 text-sm font-semibold tracking-tight text-[#f4f3ef] [font-weight:600]"
-				title={name}
-			>
-				{name}
-			</h3>
-		</footer>
-	</article>
-)}
+
+		<blockquote class="text-sm leading-relaxed text-[#334155] sm:text-[15px]">«{text}»</blockquote>
+	</div>
+
+	<footer class="mt-6 flex items-center gap-3.5 rounded-2xl bg-[#f5f6f8] p-3.5">
+		<span class="flex size-10 shrink-0 select-none items-center justify-center rounded-xl bg-[#fee2e2] text-xs font-extrabold text-[#b91c1c]">
+			{computedInitials}
+		</span>
+		<div class="min-w-0 flex-1">
+			<div class="truncate text-sm font-bold text-[#0f172a]">{parsedName}</div>
+			{(parsedCar || date) && (
+				<div class="truncate text-xs font-medium text-[#64748b]">
+					{[parsedCar, date].filter(Boolean).join(' · ')}
+				</div>
+			)}
+		</div>
+	</footer>
+</article>

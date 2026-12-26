@@ -1,36 +1,41 @@
 ---
-/**
- * Контейнерна секція з опціональним заголовком і кнопкою-посиланням праворуч.
- * Заголовок передається слотом "title" (щоб можна було вставити акцентний <span>).
- */
+import { ArrowRight } from 'lucide-react';
 import Button from './Button.astro';
 
 interface Props {
+	subtitle?: string;
 	class?: string;
 	id?: string;
 	'aria-label'?: string;
 	link?: { href: string; label: string };
 }
 
-const { class: className, id, link } = Astro.props;
+const { subtitle, class: className, id, 'aria-label': ariaLabel, link } = Astro.props;
 const hasTitle = Astro.slots.has('title');
 ---
 
 <section
 	class:list={[
-		'container mx-auto w-full max-w-[1320px] px-4 py-10 sm:px-6 md:py-14 lg:px-8',
+		'mx-auto w-full max-w-[1520px] px-4 py-14 sm:px-6 md:py-18 lg:px-8 lg:py-20',
 		className,
 	]}
 	id={id}
+	aria-label={ariaLabel}
 >
 	{hasTitle && (
-		<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-			<h2 class="mb-0 text-2xl font-bold tracking-tight text-white">
-				<slot name="title" />
-			</h2>
+		<div class="mb-8 flex flex-col items-start justify-between gap-4 sm:mb-10 sm:flex-row sm:items-end">
+			<div class="max-w-2xl">
+				<h2 class="text-2xl font-extrabold tracking-[-0.02em] text-[#0f172a] sm:text-3xl lg:text-[2.15rem]">
+					<slot name="title" />
+				</h2>
+				{subtitle && (
+					<p class="mt-2.5 text-sm leading-relaxed text-[#475569] sm:text-base">{subtitle}</p>
+				)}
+			</div>
 			{link && (
-				<Button variant="outline" href={link.href}>
-					{link.label}
+				<Button variant="soft" size="sm" href={link.href} class="shrink-0">
+					<span>{link.label}</span>
+					<ArrowRight size={15} />
 				</Button>
 			)}
 		</div>

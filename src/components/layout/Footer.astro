@@ -1,32 +1,146 @@
 ---
-/** Футер: бренд із підписом, слоган, навігація, кнопка запису та нижній рядок. */
+import { CalendarDays, Clock, Mail, MapPin, Phone, ShieldCheck, Star } from 'lucide-react';
 import Brand from '../ui/Brand.astro';
 import Button from '../ui/Button.astro';
-import { nav, site } from '../../data';
+import { nav, services, site } from '../../data';
 ---
 
-<footer class="mt-16 border-t border-[#272b2d] bg-[#080b0d]">
-	<div class="container footer-top mx-auto flex w-full max-w-[1320px] flex-wrap items-center justify-between gap-6 px-4 py-8 sm:px-6 lg:flex-nowrap lg:px-8">
-		<Brand />
-		<div class="footer-links grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-[#c3c7c1] sm:grid-cols-4 sm:gap-x-6 [&_a]:[color:#c3c7c1]">
-			{nav.slice(1).map(([href, label]) => (
-				<a
-					class="transition hover:text-[#f44336] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336]"
-					href={href}
-				>
-					{label}
-				</a>
-			))}
+<footer class="mt-16 rounded-t-[32px] bg-[#0f172a] text-slate-300 sm:rounded-t-[40px]">
+	<div class="mx-auto w-full max-w-[1520px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+		<div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_0.85fr_1.15fr] lg:gap-8">
+			{/* Колонка 1 */}
+			<div class="flex flex-col items-start">
+				<Brand tagline inverted />
+				<p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+					Сучасний автосервіс повного циклу у Львові. Фіксуємо кошторис до початку ремонту,
+					надсилаємо відеозвіт у месенджер і надаємо офіційну гарантію 12 місяців.
+				</p>
+				<div class="mt-5 inline-flex items-center gap-2.5 rounded-2xl bg-white/[0.06] px-4 py-2.5 text-xs">
+					<span class="inline-flex items-center gap-1.5 font-bold tabular-nums text-white">
+						<Star size={14} className="fill-amber-400 text-amber-400" />
+						{site.rating} / 5.0
+					</span>
+					<span class="text-slate-500">·</span>
+					<span class="text-slate-300">{site.reviewsCount} відгуків водіїв</span>
+				</div>
+			</div>
+
+			{/* Колонка 2 */}
+			<div>
+				<h2 class="mb-4 text-sm font-bold text-white">Послуги сервісу</h2>
+				<ul class="space-y-2.5 text-sm">
+					{services.map((service) => (
+						<li>
+							<a
+								href={`/services/${service.slug}/`}
+								class="text-slate-400 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f87171]"
+							>
+								{service.short}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+
+			{/* Колонка 3 */}
+			<div>
+				<h2 class="mb-4 text-sm font-bold text-white">Клієнтам</h2>
+				<ul class="space-y-2.5 text-sm">
+					{nav.slice(1).map(([href, label]) => (
+						<li>
+							<a
+								href={href}
+								class="text-slate-400 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f87171]"
+							>
+								{label}
+							</a>
+						</li>
+					))}
+					<li>
+						<a
+							href="/booking/"
+							class="font-semibold text-[#f87171] transition-colors hover:text-white"
+						>
+							Онлайн-запис
+						</a>
+					</li>
+				</ul>
+			</div>
+
+			{/* Колонка 4 */}
+			<div>
+				<h2 class="mb-4 text-sm font-bold text-white">Контакти та графік</h2>
+				<ul class="space-y-3.5 text-sm text-slate-400">
+					<li class="flex items-start gap-3">
+						<span class="flex size-8 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-[#f87171]">
+							<Phone size={15} />
+						</span>
+						<div>
+							<a
+								href={site.phoneHref}
+								class="font-bold tabular-nums text-white transition-colors hover:text-[#f87171]"
+							>
+								{site.phone}
+							</a>
+							<span class="block text-xs text-slate-400">Дзвінки, Telegram, Viber</span>
+						</div>
+					</li>
+					<li class="flex items-start gap-3">
+						<span class="flex size-8 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-[#f87171]">
+							<MapPin size={15} />
+						</span>
+						<div>
+							<span class="font-medium text-white">{site.address}</span>
+							<a
+								href={site.mapsRouteHref}
+								target="_blank"
+								rel="noreferrer"
+								class="mt-0.5 block text-xs text-[#f87171] transition-colors hover:text-white"
+							>
+								Прокласти маршрут →
+							</a>
+						</div>
+					</li>
+					<li class="flex items-start gap-3">
+						<span class="flex size-8 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-[#f87171]">
+							<Clock size={15} />
+						</span>
+						<div class="tabular-nums">
+							<span class="block font-medium text-white">{site.hoursWeekdays}</span>
+							<span class="block text-xs text-slate-400">{site.hoursSunday}</span>
+						</div>
+					</li>
+					<li class="flex items-center gap-3">
+						<span class="flex size-8 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-[#f87171]">
+							<Mail size={15} />
+						</span>
+						<a href={`mailto:${site.email}`} class="transition-colors hover:text-white">
+							{site.email}
+						</a>
+					</li>
+				</ul>
+				<div class="mt-5">
+					<Button href="/booking/" size="sm" class="w-full">
+						<CalendarDays size={15} />
+						<span>Записатися на візит</span>
+					</Button>
+				</div>
+			</div>
 		</div>
-		<Button variant="outline" data-book>
-			Записатися на діагностику
-		</Button>
 	</div>
-	<div class="container footer-bottom mx-auto flex w-full max-w-[1320px] flex-col gap-2 border-t border-[#272b2d] px-4 py-4 text-sm text-[#929891] sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-		<span>© {new Date().getFullYear()} AutoFix — СТО Львів. Всі права захищено.</span>
-		<span>
-			{site.address} · {site.hoursWeekdays}
-		</span>
-		<a href="/privacy/">Конфіденційність</a>
+
+	<div class="bg-[#0b1120]">
+		<div class="mx-auto flex w-full max-w-[1520px] flex-col gap-3 px-4 py-5 text-xs text-slate-400 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+			<span>
+				© {new Date().getFullYear()} {site.legalName}. Усі права захищено.
+			</span>
+			<span class="inline-flex items-center gap-1.5 text-slate-300">
+				<ShieldCheck size={15} className="text-emerald-400" />
+				<span>Офіційна письмова гарантія 12 місяців або 20 000 км пробігу</span>
+			</span>
+			<a href="/privacy/" class="transition-colors hover:text-white">
+				Політика конфіденційності
+			</a>
+		</div>
 	</div>
 </footer>

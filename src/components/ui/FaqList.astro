@@ -1,8 +1,6 @@
 ---
-/**
- * Список FAQ: окремі заокруглені картки нативних <details>
- * із червоним маркером-трикутником і плавним розкриттям.
- */
+import { FaqAccordion } from '../interactive/FaqAccordion';
+
 interface Props {
 	items: [string, string][];
 	class?: string;
@@ -10,23 +8,4 @@ interface Props {
 const { items, class: className } = Astro.props;
 ---
 
-<div class:list={['flex flex-col gap-3.5', className]}>
-	{items.map(([question, answer]) => (
-		<details class="group rounded-2xl border border-white/10 bg-white/[0.03] transition duration-200 hover:border-white/20 open:border-[#f44336]/40 open:bg-[#111618]">
-			<summary class="flex cursor-pointer list-none items-center gap-3.5 px-5 py-4 text-sm font-bold text-white select-none transition-colors group-hover:text-white sm:px-6 sm:py-4.5 sm:text-base focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336] [&::-webkit-details-marker]:hidden">
-				<span
-					class="flex size-3.5 shrink-0 items-center justify-center text-[#f44336] transition-transform duration-200 group-open:rotate-90"
-					aria-hidden="true"
-				>
-					<svg viewBox="0 0 10 12" class="size-2.5 fill-current" aria-hidden="true">
-						<path d="M0 0.5L9 6L0 11.5V0.5Z" />
-					</svg>
-				</span>
-				<span class="flex-1 leading-snug">{question}</span>
-			</summary>
-			<p class="px-5 pb-5 pt-0 text-sm leading-relaxed text-[#b3b8b2] sm:px-6 sm:text-base">
-				{answer}
-			</p>
-		</details>
-	))}
-</div>
+<FaqAccordion client:visible items={items} className={className} />

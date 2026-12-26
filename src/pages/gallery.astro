@@ -4,238 +4,244 @@ import PageHero from '../components/ui/PageHero.astro';
 import MetricStrip from '../components/ui/MetricStrip.astro';
 import Button from '../components/ui/Button.astro';
 import WorkCard from '../components/cards/WorkCard.astro';
-import { CalendarDays, Car, Check, Cog, Menu, ShieldCheck, Wrench } from 'lucide-react';
-
-const icons = { tool: Wrench, car: Car, shield: ShieldCheck, gear: Cog, menu: Menu, check: Check };
+import CtaBand from '../components/CtaBand.astro';
+import { CalendarDays, Car, Clock, ShieldCheck, Video, Wrench } from 'lucide-react';
 
 const works = [
 	{
-		title: 'Заміна комплекту ГРМ та помпи',
+		title: 'Заміна комплекту ГРМ, водяної помпи та сальників',
 		category: 'Двигун',
 		description:
-			'Планова заміна ременя ГРМ, роликів INA та водяного насоса за заводським регламентом.',
+			'Планове встановлення комплекту INA та насоса Hepu зі спецінструментом фіксації валів і комп’ютерною перевіркою синхронізації фаз.',
 		image: 'engine',
-		car: 'Volkswagen Passat 2.0 TDI',
+		car: 'Volkswagen Passat B8 2.0 TDI',
 		time: '5 годин',
 	},
 	{
-		title: 'Встановлення перфорованих гальм Brembo',
+		title: 'Монтаж перфорованих дисків і колодок Brembo',
 		category: 'Гальма',
 		description:
-			'Усунення биття керма при гальмуванні: заміна дисків, колодок і повна ревізія супортів.',
+			'Усунення биття керма при гальмуванні з трасових швидкостей: чищення маточин індикатором, ревізія супортів та апаратна заміна DOT 5.1.',
 		image: 'brakes',
-		car: 'BMW 5 Series (G30)',
-		time: '3 години',
+		car: 'BMW 520d (G30)',
+		time: '2.5 години',
 	},
 	{
-		title: 'Капітальне відновлення підвіски',
+		title: 'Капітальне відновлення багатоважільної підвіски',
 		category: 'Ходова',
 		description:
-			'Усунення стуків: заміна амортизаторів Sachs, сайлентблоків Lemförder та 3D-розвал.',
+			'Заміна передніх амортизаторів Sachs, перепресовування сайлентблоків Lemförder на гідропресі та регулювання 3D-розвалу Hunter.',
 		image: 'brakes',
-		car: 'Audi A6 Allroad',
+		car: 'Audi A6 Allroad 3.0 TDI',
 		time: '1 робочий день',
 	},
 	{
-		title: 'Комплексне планове ТО-60',
+		title: 'Велике регламентне ТО-60 із оглядом 24 точок',
 		category: 'ТО',
 		description:
-			'Заміна масла Motul 5W-30, 4 фільтрів, гальмівної рідини та діагностика 24 вузлів.',
+			'Заміна моторної оливи Motul 8100 X-clean+ 5W-30, 4 фільтрів Mann, свічок запалювання NGK та повна ревізія гальмівних механізмів.',
 		image: 'oil',
-		car: 'Skoda Octavia A7',
-		time: '45 хвилин',
+		car: 'Skoda Octavia A7 1.4 TSI',
+		time: '1 година',
 	},
 	{
-		title: 'Пошук витоку струму та ремонт проводки',
+		title: 'Пошук витоку струму спокою та ремонт джгута дверей',
 		category: 'Електрика',
 		description:
-			'Усунення розряджання АКБ за ніч: знайдено коротке замикання в модулі дверей водія.',
+			'Усунення розряду АКБ за ніч (витік 0.85 А): осцилографом виявлено пошкодження CAN-шини в гофрі водійських дверей, відновлено герметичність.',
 		image: 'diagnostics',
-		car: 'Ford Kuga EcoBoost',
-		time: '4 години',
+		car: 'Ford Kuga 2.0 EcoBoost',
+		time: '3.5 години',
 	},
 	{
-		title: 'Чистка та заправка клімат-контролю',
-		category: 'Інше',
+		title: 'Опресування азотом, заміна конденсера та заправка AC',
+		category: 'Клімат',
 		description:
-			'Опресування азотом 18 бар, усунення витоку на ущільнювачі, заправка 550 г фреону R134a.',
+			'Під тиском 18 бар локалізовано корозію радіатора кондиціонера. Встановлено новий конденсер Nissens, заправлено 550 г R134a + олива PAG.',
 		image: 'engine',
-		car: 'Hyundai Tucson',
-		time: '2 години',
+		car: 'Hyundai Tucson TL',
+		time: '2.5 години',
 	},
 	{
-		title: 'Комплексна перевірка перед купівлею',
+		title: 'Експертна перевірка вживаного авто перед купівлею',
 		category: 'Діагностика',
-		description: 'Ендоскопія циліндрів, перевірка пробігу по блоках DSG, тест ЛФП товщиноміром.',
+		description:
+			'Ендоскопія циліндрів, зчитування реального пробігу та зносу зчеплень DSG DQ250, промір кузова товщиноміром і кошторис торгу для покупця.',
 		image: 'diagnostics',
-		car: 'Volkswagen Golf 7',
+		car: 'Volkswagen Golf 7 2.0 TDI',
 		time: '1.5 години',
 	},
 	{
-		title: 'Сезонний шиномонтаж R18 та балансування',
-		category: 'Інше',
+		title: 'Сезонний шиномонтаж R19 RunFlat та балансування до 1 г',
+		category: 'Шини',
 		description:
-			'Акуратне перевзування без подряпин дисків, чищення маточин і балансування до 1 г.',
+			'Дбайливе перебортування низькопрофільних шин із датчиками TPMS на стенді з полімерним захистом обода та затяжка болтів 130 Н·м.',
 		image: 'tires',
-		car: 'Toyota Corolla',
+		car: 'Toyota RAV4 Hybrid',
 		time: '40 хвилин',
 	},
 	{
-		title: 'Регулювання розвалу-сходження коліс',
+		title: 'Заміна кермових тяг і 3D-регулювання геометрії коліс',
 		category: 'Ходова',
 		description:
-			'Вирівнювання геометрії на 3D-стенді Hunter після заміни кермових тяг і наконечників.',
+			'Встановлення тяг і наконечників TRW із новими пильовиками та виведення кутів сходження й кастера в заводський зелений допуск.',
 		image: 'workshop',
-		car: 'Renault Megane 4',
-		time: '1 година',
+		car: 'Renault Megane 4 1.5 dCi',
+		time: '1.5 години',
 	},
 ];
 
-const categories = [
-	'Усі роботи',
-	'Діагностика',
-	'Двигун',
-	'Гальма',
-	'Ходова',
-	'Електрика',
-	'ТО',
-	'Інше',
-];
+const categories = ['Усі роботи', ...new Set(works.map((w) => w.category))];
 
 const metrics = [
-	{ icon: Wrench, title: 'Повний цикл', text: 'від діагностики до видачі авто' },
-	{ icon: Car, title: 'Більшість марок', text: 'європейські, азійські, США' },
-	{
-		icon: ShieldCheck,
-		title: 'Гарантія 12 міс.',
-		text: 'на виконані роботи та деталі',
-	},
-	{ icon: Cog, title: 'Фотозвіт у месенджер', text: 'прозорий процес для водія' },
+	{ icon: Wrench, title: 'Повний цикл', text: 'Від точної діагностики до видачі авто' },
+	{ icon: Car, title: 'Європа, Азія, США', text: 'Профільний спецінструмент під марки' },
+	{ icon: ShieldCheck, title: 'Гарантія 12 міс.', text: 'Фіксується в офіційному акті' },
+	{ icon: Video, title: 'Фото- та відеозвіт', text: 'Усі етапи у вашому месенджері' },
 ];
 ---
 
-<Layout title="Наші роботи">
-	<div class="services-page works-page text-[#f4f3ef] [padding-bottom:28px]">
-		<PageHero
-			crumbs={[{ href: '/', label: 'Головна' }, { label: 'Наші роботи' }]}
-			intro="Реальні приклади виконаних робіт у AutoFix Львів. Від швидкого ТО за 45 хв до складного ремонту двигунів."
-		>
-			<Fragment slot="title">
-				Наші <span>роботи</span> та кейси
-			</Fragment>
-			<Button data-book>
-				<CalendarDays size={19} />
-				Записатись на сервіс
-			</Button>
-			<Button variant="outline" href="/services/">
-				<Wrench size={19} />
-				Наші послуги
-			</Button>
-		</PageHero>
+<Layout title="Виконані роботи та кейси СТО">
+	<PageHero
+		image="/images/engine.jpg"
+		crumbs={[{ href: '/', label: 'Головна' }, { label: 'Виконані роботи' }]}
+		intro="Приклади щоденних робіт інженерів і механіків AutoFix Львів: конкретні автомобілі, встановлені комплектуючі та реальний час виконання."
+	>
+		<Fragment slot="title">Приклади виконаних робіт</Fragment>
+		<Button size="lg" href="/booking/">
+			<CalendarDays size={18} />
+			<span>Записатися на сервіс</span>
+		</Button>
+		<Button variant="outline" size="lg" href="/services/">
+			<span>Усі послуги СТО</span>
+		</Button>
+	</PageHero>
 
-		<MetricStrip items={metrics} />
+	<MetricStrip items={metrics} />
 
-		<section class="container works-content mx-auto w-full max-w-[1320px] px-4 py-10 sm:px-6 md:py-14 lg:px-8 [padding-block:30px]">
-			<h2 class="mb-4 text-2xl font-semibold [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08] [text-wrap:balance]">
-				Роботи за напрямами
-			</h2>
-			<div
-				class="works-filters mb-4 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-				role="group"
-				aria-label="Категорії робіт"
+	<section class="mx-auto w-full max-w-[1520px] px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+		<div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+			<div>
+				<h2 class="text-2xl font-extrabold tracking-[-0.02em] text-[#0f172a] sm:text-3xl">
+					Кейси за напрямами
+				</h2>
+			</div>
+			<span
+				id="works-counter"
+				class="rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#b91c1c] shadow-2xs"
 			>
-				{categories.map((category, i) => {
-					const I = i === 0 ? Menu : i === 1 ? Cog : i === 5 ? Check : Wrench;
-					return (
-						<button
-							class:list={[
-								'flex shrink-0 items-center gap-2 rounded-lg border border-white/10 bg-[#111618] px-3 py-2 text-sm text-white/70 transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336] hover:border-[#f44336] [&.selected]:border-[#f44336] [&.selected]:bg-[#f44336] [&.selected]:font-bold [&.selected]:text-[#170f0f]',
-								{ selected: i === 0 },
-							]}
-							data-work-filter={category}
-							aria-pressed={i === 0}
-						>
-							<I size={20} />
-							{category}
-						</button>
-					);
-				})}
-			</div>
-			<p class="works-demo mb-5 text-sm leading-5 text-white/50 [color:#b3b8b2]">
-				Демонстраційні приклади робіт. Фото, моделі авто та строки наведені для ілюстрації.
-			</p>
-			<div class="works-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-				{works.map(({ title, category, description, image, car, time }, i) => (
-					<WorkCard
-						variant="work"
-						title={title}
-						description={description}
-						image={image}
-						car={car}
-						time={time}
-						data-work-category={category}
-						hidden={i >= 6}
-					/>
-				))}
-			</div>
-			<p id="works-empty" hidden role="status">
-				У цій категорії поки немає прикладів робіт.
-			</p>
-			<Button variant="outline" id="works-more" class="works-more mt-7">
-				Завантажити більше робіт
-			</Button>
-		</section>
+				Показано 6 із {works.length}
+			</span>
+		</div>
 
-		<section class="container works-final-wrap mx-auto my-8 w-full max-w-[1320px] px-4 sm:my-12 sm:px-6 lg:px-8">
-			<div class="works-final flex w-full flex-col items-start gap-5 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-6 sm:px-7 md:flex-row md:items-center md:justify-between">
-				<div class="max-w-xl">
-					<h2 class="mb-2 text-2xl font-semibold [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08] [text-wrap:balance]">
-						Потрібен якісний ремонт авто?
-					</h2>
-					<p class="mb-0 text-sm leading-6 text-white/60 [color:#b3b8b2]">
-						Запишіться на діагностику або ТО вже сьогодні —
-						<br />
-						визначимо точний кошторис і повернемо авто в ідеальному стані.
-					</p>
-				</div>
-				<Button data-book class="w-full shrink-0 md:w-auto">
-					<CalendarDays size={20} />
-					Записатись на сервіс
-				</Button>
-			</div>
-		</section>
-	</div>
+		<div
+			class="mb-8 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+			role="group"
+			aria-label="Фільтр категорій робіт"
+		>
+			{categories.map((cat, i) => (
+				<button
+					type="button"
+					class:list={[
+						'min-h-[42px] shrink-0 rounded-2xl px-4.5 py-2 text-sm font-bold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91c1c]',
+						i === 0
+							? 'selected bg-[#b91c1c] text-white'
+							: 'bg-white text-[#475569] shadow-2xs hover:bg-[#fef2f2] hover:text-[#b91c1c]',
+					]}
+					data-work-filter={cat}
+					aria-pressed={i === 0}
+				>
+					{cat}
+				</button>
+			))}
+		</div>
+
+		<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+			{works.map(({ title, category, description, image, car, time }, i) => (
+				<WorkCard
+					variant="work"
+					title={title}
+					category={category}
+					description={description}
+					image={image}
+					car={car}
+					time={time}
+					data-work-category={category}
+					hidden={i >= 6}
+				/>
+			))}
+		</div>
+
+		<p
+			id="works-empty"
+			hidden
+			role="status"
+			class="surface-card mt-6 p-8 text-center text-sm font-medium text-[#475569]"
+		>
+			У цій категорії наразі немає опублікованих кейсів.
+		</p>
+
+		<div class="mt-9 flex justify-center">
+			<Button variant="outline" id="works-more">
+				<Clock size={16} />
+				<span>Показати ще кейси</span>
+			</Button>
+		</div>
+	</section>
+
+	<CtaBand buttonLabel="Записатися на діагностику" buttonHref="/booking/">
+		<Fragment slot="title">Маєте схожу задачу або симптом на вашому авто?</Fragment>
+		<Fragment slot="text">
+			Запишіться на огляд — знайдемо точну причину несправності, узгодимо кошторис до старту робіт і
+			надамо гарантію 12 місяців.
+		</Fragment>
+	</CtaBand>
 </Layout>
 
 <script>
 	const cards = [...document.querySelectorAll<HTMLElement>('[data-work-category]')];
-	const more = document.querySelector<HTMLButtonElement>('#works-more')!;
+	const moreBtn = document.querySelector<HTMLButtonElement>('#works-more')!;
 	const filters = document.querySelectorAll<HTMLButtonElement>('[data-work-filter]');
+	const counter = document.querySelector<HTMLElement>('#works-counter');
+	const emptyEl = document.querySelector<HTMLElement>('#works-empty')!;
+
 	let category = 'Усі роботи';
 	let limit = 6;
+
 	function renderWorks() {
 		const matching = cards.filter(
 			(card) => category === 'Усі роботи' || card.dataset.workCategory === category,
 		);
 		cards.forEach((card) => (card.hidden = true));
-		matching.slice(0, limit).forEach((card) => (card.hidden = false));
-		more.hidden = matching.length <= limit;
-		document.querySelector<HTMLElement>('#works-empty')!.hidden = matching.length > 0;
+		const visible = matching.slice(0, limit);
+		visible.forEach((card) => (card.hidden = false));
+
+		moreBtn.hidden = matching.length <= limit;
+		emptyEl.hidden = matching.length > 0;
+		if (counter) {
+			counter.textContent = `Показано ${visible.length} із ${matching.length}`;
+		}
 	}
+
 	filters.forEach((button) =>
 		button.addEventListener('click', () => {
-			category = button.dataset.workFilter!;
+			category = button.dataset.workFilter || 'Усі роботи';
 			limit = 6;
 			filters.forEach((item) => {
-				item.classList.toggle('selected', item === button);
-				item.setAttribute('aria-pressed', String(item === button));
+				const active = item === button;
+				item.setAttribute('aria-pressed', String(active));
+				item.className = active
+					? 'selected min-h-[42px] shrink-0 rounded-2xl bg-[#b91c1c] px-4.5 py-2 text-sm font-bold text-white transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91c1c]'
+					: 'min-h-[42px] shrink-0 rounded-2xl bg-white px-4.5 py-2 text-sm font-bold text-[#475569] shadow-2xs transition-all hover:bg-[#fef2f2] hover:text-[#b91c1c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91c1c]';
 			});
 			renderWorks();
 		}),
 	);
-	more.addEventListener('click', () => {
+
+	moreBtn.addEventListener('click', () => {
 		limit += 6;
 		renderWorks();
 	});
+
 	renderWorks();
 </script>

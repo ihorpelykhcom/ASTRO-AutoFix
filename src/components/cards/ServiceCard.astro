@@ -1,21 +1,12 @@
 ---
-/**
- * Картка послуги в каталозі.
- * variant="catalog" — з описом і футером «від X ₴ / Детальніше» (сторінка Послуги);
- * variant="popular" — компактна, футер «Від X ₴ / Детальніше» (головна).
- */
-interface Service {
-	slug: string;
-	title: string;
-	description: string;
-	image: string;
-	price: number;
-}
+import { ArrowRight, Clock } from 'lucide-react';
+import type { ServiceItem } from '../../data';
 
 interface Props {
-	service: Service;
+	service: ServiceItem;
 	variant?: 'catalog' | 'popular';
 	class?: string;
+	[key: string]: unknown;
 }
 
 const { service, variant = 'catalog', class: className, ...rest } = Astro.props;
@@ -23,54 +14,52 @@ const { service, variant = 'catalog', class: className, ...rest } = Astro.props;
 
 <a
 	class:list={[
-		'group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111618] transition duration-300 hover:-translate-y-1 hover:border-[#f44336]/60 hover:shadow-xl hover:shadow-black/40 focus-visible:outline-2 focus-visible:outline-[#f44336]',
+		'surface-card group flex flex-col overflow-hidden p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91c1c]',
 		className,
 	]}
-	href={'/services/' + service.slug + '/'}
+	href={`/services/${service.slug}/`}
 	{...rest}
 >
-	<div class="relative aspect-[16/10] w-full overflow-hidden bg-[#171b1d]">
+	<div class="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#eceff3]">
 		<img
-			class="h-full w-full object-cover brightness-90 transition duration-500 group-hover:scale-105"
-			src={'/images/' + service.image + '.jpg'}
+			class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+			src={`/images/${service.image}.jpg`}
 			alt={service.title}
 			loading="lazy"
 			decoding="async"
 		/>
-		<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--bg-card,#111618)] via-transparent to-transparent" />
+		<div class="absolute left-3 top-3 flex items-center gap-2">
+			<span class="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[#0f172a] shadow-sm backdrop-blur-md">
+				{service.category}
+			</span>
+		</div>
+		{service.duration && (
+			<span class="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-slate-900/80 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-md">
+				<Clock size={12} className="text-[#f87171]" />
+				<span>{service.duration}</span>
+			</span>
+		)}
 	</div>
-	<div class="flex flex-1 flex-col p-5">
-		<h3
-			class:list={[
-				'line-clamp-2 font-bold leading-snug text-white transition-colors group-hover:text-[#f44336]',
-				variant === 'popular' ? 'mb-3 text-sm' : 'mb-2 text-base',
-			]}
-			title={service.title}
-		>
+
+	<div class="flex flex-1 flex-col px-3 pb-3 pt-4">
+		<h3 class="mb-1.5 text-lg font-extrabold text-[#0f172a] transition-colors group-hover:text-[#b91c1c]">
 			{service.title}
 		</h3>
+
 		{variant === 'catalog' && (
-			<p class="mb-4 flex-1 text-sm leading-relaxed text-[#b3b8b2]">{service.description}</p>
+			<p class="mb-5 flex-1 text-sm leading-relaxed text-[#475569]">{service.description}</p>
 		)}
-		<div
-			class:list={[
-				'mt-auto flex items-center justify-between gap-2 border-t border-white/10 pt-3 text-sm',
-				variant === 'popular' && 'pt-3',
-			]}
-		>
-			{variant === 'popular' ? (
-				<span class="text-[#b3b8b2]">
-					Від{' '}
-					<strong class="tabular-nums font-bold text-white transition-colors group-hover:text-[#f44336]">
-						{service.price.toLocaleString('uk-UA')} ₴
-					</strong>
-				</span>
-			) : (
-				<span class="tabular-nums font-bold text-[#f44336]">
+
+		<div class="mt-auto flex items-center justify-between gap-3 rounded-2xl bg-[#f5f6f8] px-4 py-3 transition-colors group-hover:bg-[#fef2f2]">
+			<div>
+				<span class="block text-[11px] font-semibold text-[#64748b]">Вартість роботи</span>
+				<strong class="text-base font-extrabold tabular-nums text-[#0f172a]">
 					від {service.price.toLocaleString('uk-UA')} ₴
-				</span>
-			)}
-			<span class="text-white/60 transition-colors group-hover:text-white">Детальніше</span>
+				</strong>
+			</div>
+			<span class="inline-flex size-9 items-center justify-center rounded-xl bg-white text-[#b91c1c] shadow-xs transition-transform duration-150 group-hover:translate-x-0.5">
+				<ArrowRight size={16} />
+			</span>
 		</div>
 	</div>
 </a>

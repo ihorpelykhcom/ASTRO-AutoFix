@@ -4,177 +4,205 @@ import PageHero from '../components/ui/PageHero.astro';
 import MetricStrip from '../components/ui/MetricStrip.astro';
 import FaqList from '../components/ui/FaqList.astro';
 import Button from '../components/ui/Button.astro';
+import CtaBand from '../components/CtaBand.astro';
 import ServiceCard from '../components/cards/ServiceCard.astro';
-import { CalendarDays, Car, Clock, Cog, Menu, Phone, ShieldCheck, Wrench } from 'lucide-react';
-import { services } from '../data';
+import { CalendarDays, Clock, FileCheck2, Phone, ShieldCheck, Video } from 'lucide-react';
+import { services, site } from '../data';
 
 const categories = ['Усі послуги', ...new Set(services.map((s) => s.category))];
-const icons = [Wrench, Cog, Car, Cog, ShieldCheck, Cog, Clock, Car];
 
 const metrics = [
 	{
-		icon: Cog,
+		icon: FileCheck2,
 		title: 'Фіксований кошторис',
-		text: 'Ціна в заказ-наряді без сюрпризів',
+		text: 'Ціна в заказ-наряді до початку робіт',
 	},
 	{
 		icon: ShieldCheck,
-		title: 'Офіційна гарантія',
-		text: '12 місяців або 20 000 км пробігу',
+		title: 'Гарантія 12 місяців',
+		text: 'Або 20 000 км на роботи й запчастини',
 	},
 	{
 		icon: Clock,
-		title: 'Прийом без черг',
-		text: 'Запис на точний час і вчасна видача',
+		title: 'Точний час прийому',
+		text: 'Обслуговування за записом без черг',
 	},
 	{
-		icon: Car,
-		title: 'Відеозвіт ремонту',
-		text: 'Показуємо стан деталей у Viber/Telegram',
+		icon: Video,
+		title: 'Відеозвіт у месенджер',
+		text: 'Показуємо стан вузлів у Telegram / Viber',
 	},
 ];
 
 const questions: [string, string][] = [
 	[
-		'Скільки часу займає діагностика автомобіля?',
-		'Комп’ютерна діагностика або огляд ходової на підйомнику триває 30–45 хвилин. За цей час майстер перевіряє 24 контрольні вузли, зчитує параметри блоків та складає акт із точним кошторисом і відеофіксацією дефектів.',
+		'Скільки часу займає первинна діагностика автомобіля?',
+		'Комп’ютерна діагностика або інспекція ходової частини на підйомнику триває 30–45 хвилин. Майстер перевіряє 24 контрольні вузли, зчитує параметри електронних блоків та формує акт із точним кошторисом і відеофіксацією дефектів.',
 	],
 	[
-		'Чи надаєте ви офіційну гарантію на ремонт?',
-		'Так. Ми виписуємо офіційну гарантію на 12 місяців або 20 000 км пробігу на всі виконані роботи та встановлені в нас деталі. Усі артикули й умови фіксуються в акті виконаних робіт.',
+		'Чи надаєте ви письмову гарантію на виконаний ремонт?',
+		'Так. Ви отримуєте офіційний акт виконаних робіт із гарантією 12 місяців або 20 000 км пробігу на всі роботи майстрів та запчастини, придбані з нашого складу.',
 	],
 	[
-		'Чи можу я бути присутнім у ремзоні біля свого авто?',
-		'Так, без проблем. Ви можете перебувати біля автомобіля разом із майстром за дотримання техніки безпеки. Також доступна комфортна зона очікування з панорамним оглядом, кавою та Wi-Fi.',
+		'Чи можна бути присутнім у ремзоні біля автомобіля?',
+		'Так, ви можете оглянути автомобіль під підйомником разом із майстром за дотримання техніки безпеки або спостерігати за процесом через панорамне скло з клієнтської зони з кавою та Wi-Fi.',
 	],
 	[
-		'З якими марками та роками автомобілів ви працюєте?',
-		'Обслуговуємо легкові авто та кросовери більшості брендів: Volkswagen, Skoda, Audi, BMW, Mercedes, Renault, Ford, Toyota, Hyundai, Kia тощо. Маємо дилерське ПЗ та спецінструмент під кожну марку.',
+		'З якими марками автомобілів ви працюєте?',
+		'Обслуговуємо легкові авто та кросовери європейських, японських, корейських та американських марок: Volkswagen, Skoda, Audi, BMW, Mercedes-Benz, Renault, Ford, Toyota, Mazda, Hyundai, Kia та інші.',
 	],
 	[
-		'Що робити, якщо під час розбирання виявлять приховані поломки?',
-		'Жодної самодіяльності: майстер знімає дефект на відео, надсилає у Telegram або Viber, пояснює ступінь терміновості та називає точну ціну запчастин і роботи. Без вашої згоди ми не проводимо жодних дій.',
+		'Що відбувається, якщо під час розбирання виявлять приховані несправності?',
+		'Жодних неузгоджених робіт. Майстер знімає дефект на відео, надсилає у ваш месенджер, пояснює ступінь критичності та називає точну вартість. Ми продовжуємо лише після вашого підтвердження.',
 	],
 ];
 ---
 
-<Layout title="Послуги">
-	<div class="services-page text-[#f4f3ef] [padding-bottom:28px]">
-		<PageHero
-			crumbs={[{ href: '/', label: 'Головна' }, { label: 'Послуги' }]}
-			intro="Повний спектр професійної діагностики, ТО та ремонту автомобілів у Львові. Фіксована ціна та гарантія 12 місяців."
-		>
-			<Fragment slot="title">
-				Послуги <span>автосервісу</span>
-			</Fragment>
-			<Button data-book>
-				<CalendarDays size={19} />
-				Записатись на сервіс
-			</Button>
-			<Button variant="soft" href="/prices/">
-				<Menu size={18} />
-				Прайс-лист послуг
-			</Button>
-		</PageHero>
+<Layout title="Послуги автосервісу">
+	<PageHero
+		image="/images/workshop.jpg"
+		crumbs={[{ href: '/', label: 'Головна' }, { label: 'Послуги' }]}
+		intro="Повний цикл діагностики, регламентного ТО та ремонту автомобілів у Львові. Працюємо за заводськими технічними картами з офіційною гарантією 12 місяців."
+	>
+		<Fragment slot="title">Послуги автосервісу AutoFix</Fragment>
+		<Button size="lg" href="/booking/">
+			<CalendarDays size={18} />
+			<span>Записатися на сервіс</span>
+		</Button>
+		<Button variant="outline" size="lg" href="/prices/">
+			<span>Повний прайс-лист</span>
+		</Button>
+	</PageHero>
 
-		<MetricStrip items={metrics} aria-label="Переваги сервісу" />
+	<MetricStrip items={metrics} aria-label="Переваги сервісу" />
 
-		<section class="container catalog-layout mx-auto grid w-full max-w-[1320px] grid-cols-1 gap-7 px-4 py-10 sm:px-6 md:py-14 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-9 lg:px-8">
-			<aside class="catalog-sidebar min-w-0 lg:sticky lg:top-8 lg:self-start">
-				<h2 class="mb-3 text-base font-semibold [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08] [text-wrap:balance]">
-					Категорії послуг
-				</h2>
-				<div
-					class="catalog-category-list flex gap-2 overflow-x-auto pb-2 lg:flex-col [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:[display:none]"
-					role="group"
-					aria-label="Категорії послуг"
-				>
-					{categories.map((category, index) => {
-						const I = index === 0 ? Menu : icons[(index - 1) % icons.length];
-						return (
-							<button
-								class:list={[
-									'flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.025] px-3 py-2 text-left text-sm text-white/75 transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f44336] hover:border-[#f44336] lg:w-full',
-									{ 'selected border-[#f44336]/60 bg-[#f44336]/10 text-white': index === 0 },
-								]}
-								data-catalog-filter={category}
-								aria-pressed={index === 0}
-							>
-								<I size={18} />
-								{category}
-							</button>
-						);
-					})}
-				</div>
-			</aside>
-			<div class="catalog-results min-w-0">
+	<section class="mx-auto w-full max-w-[1520px] px-4 py-10 sm:px-6 md:py-14 lg:px-8">
+		<div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+			<div>
 				<h2
-					class="mb-5 text-2xl font-semibold [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08] [text-wrap:balance]"
+					class="text-2xl font-extrabold tracking-[-0.02em] text-[#0f172a] sm:text-3xl"
 					id="catalog-heading"
 					aria-live="polite"
 				>
 					Усі послуги
 				</h2>
-				<div class="catalog-grid grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-					{services.map((service, index) => (
-						<ServiceCard
-							service={service}
-							variant="catalog"
-							data-catalog-category={service.category}
-						/>
-					))}
-				</div>
+				<p class="mt-1 text-sm text-[#475569]">
+					Оберіть напрям, щоб переглянути перелік операцій, терміни виконання та прайс.
+				</p>
 			</div>
-		</section>
+			<span
+				class="rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#b91c1c] shadow-2xs"
+				id="catalog-count"
+			>
+				{services.length} напрямів
+			</span>
+		</div>
 
-		<section class="container mx-auto my-8 w-full max-w-[1320px] px-4 sm:px-6 md:my-12 lg:px-8">
-			<div class="catalog-consultation flex w-full flex-col items-start gap-5 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-7 sm:px-7 md:flex-row md:items-center md:justify-between">
-				<div>
-					<h2 class="mb-2 text-2xl font-semibold [font-family:var(--font)] [font-weight:600] [letter-spacing:-0.045em] [line-height:1.08] [text-wrap:balance]">
-						Не впевнені, яка послуга потрібна?
-					</h2>
-					<p class="mb-0 text-sm text-white/60 [color:#b3b8b2]">
-						Опишіть проблему чи сторонній звук — майстер-приймальник проконсультує,
-						<br />
-						зорієнтує за вартістю та підбере зручний час візиту.
-					</p>
-				</div>
-				<Button data-book data-service="Потрібна консультація" class="w-full sm:w-auto">
-					<Phone size={21} />
-					Консультація майстра
+		<div
+			class="mb-8 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+			role="group"
+			aria-label="Фільтр категорій послуг"
+		>
+			{categories.map((category, index) => (
+				<button
+					type="button"
+					class:list={[
+						'min-h-[42px] shrink-0 rounded-2xl px-4.5 py-2 text-sm font-bold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91c1c]',
+						index === 0
+							? 'selected bg-[#b91c1c] text-white'
+							: 'bg-white text-[#475569] shadow-2xs hover:bg-[#fef2f2] hover:text-[#b91c1c]',
+					]}
+					data-catalog-filter={category}
+					aria-pressed={index === 0}
+				>
+					{category}
+				</button>
+			))}
+		</div>
+
+		<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+			{services.map((service) => (
+				<ServiceCard service={service} variant="catalog" data-catalog-category={service.category} />
+			))}
+		</div>
+	</section>
+
+	{/* Консультація */}
+	<section class="mx-auto w-full max-w-[1520px] px-4 pb-10 sm:px-6 lg:px-8">
+		<div class="surface-card flex flex-col items-start justify-between gap-6 p-7 sm:p-9 md:flex-row md:items-center">
+			<div class="max-w-xl">
+				<h2 class="text-xl font-extrabold text-[#0f172a] sm:text-2xl">
+					Не впевнені, яка саме послуга потрібна?
+				</h2>
+				<p class="mt-2 text-sm leading-relaxed text-[#475569]">
+					Опишіть симптом, сторонній звук або індикатор на панелі — майстер підкаже ймовірну
+					причину, орієнтовний бюджет та підбере вільне вікно на підйомнику.
+				</p>
+			</div>
+			<div class="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+				<Button href="/booking/?service=Комп’ютерна діагностика">Записатися на огляд</Button>
+				<Button variant="soft" href={site.phoneHref} class="tabular-nums">
+					<Phone size={16} />
+					<span>{site.phone}</span>
 				</Button>
 			</div>
-		</section>
+		</div>
+	</section>
 
-		<section class="container catalog-faq mx-auto grid w-full max-w-[1320px] grid-cols-1 items-start gap-8 px-4 py-12 sm:px-6 md:grid-cols-[0.7fr_1.3fr] lg:gap-12 lg:px-8">
+	<section class="rounded-[32px] bg-white py-16 sm:rounded-[40px]">
+		<div class="mx-auto grid w-full max-w-[1520px] grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:px-8">
 			<div>
-				<h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-					Часті <br class="hidden md:block" />
-					запитання
+				<h2 class="text-2xl font-extrabold tracking-[-0.02em] text-[#0f172a] sm:text-3xl">
+					Часті запитання про обслуговування
 				</h2>
-				<span
-					class="mt-4 block h-1.5 w-20 rotate-[-3deg] rounded-full bg-[#f44336]"
-					aria-hidden="true"
-				></span>
+				<p class="mt-3 text-sm leading-relaxed text-[#475569]">
+					Умови гарантії, присутність у ремонтній зоні та порядок погодження додаткових робіт.
+				</p>
 			</div>
-			<FaqList items={questions} />
-		</section>
-	</div>
+			<div class="[&_.surface-card]:!bg-[#f5f6f8] [&_.surface-card]:!shadow-none">
+				<FaqList items={questions} />
+			</div>
+		</div>
+	</section>
+
+	<CtaBand buttonLabel="Записатися онлайн" buttonHref="/booking/">
+		<Fragment slot="title">Готові обрати зручний день для візиту?</Fragment>
+		<Fragment slot="text">
+			Забронюйте час онлайн за 1 хвилину — підтвердимо запис за 10 хвилин і підготуємо витратні
+			матеріали під ваше авто.
+		</Fragment>
+	</CtaBand>
 </Layout>
 
 <script>
 	const buttons = document.querySelectorAll<HTMLButtonElement>('[data-catalog-filter]');
+	const cards = document.querySelectorAll<HTMLElement>('[data-catalog-category]');
+	const heading = document.querySelector<HTMLElement>('#catalog-heading');
+	const countEl = document.querySelector<HTMLElement>('#catalog-count');
+
 	buttons.forEach((button) =>
 		button.addEventListener('click', () => {
+			const selected = button.dataset.catalogFilter || 'Усі послуги';
 			buttons.forEach((item) => {
-				item.classList.toggle('selected', item === button);
-				item.setAttribute('aria-pressed', String(item === button));
+				const active = item === button;
+				item.setAttribute('aria-pressed', String(active));
+				item.className = active
+					? 'selected min-h-[42px] shrink-0 rounded-2xl bg-[#b91c1c] px-4.5 py-2 text-sm font-bold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91c1c]'
+					: 'min-h-[42px] shrink-0 rounded-2xl bg-white px-4.5 py-2 text-sm font-bold text-[#475569] shadow-2xs transition-all hover:bg-[#fef2f2] hover:text-[#b91c1c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91c1c]';
 			});
-			const selected = button.dataset.catalogFilter;
-			document.querySelectorAll<HTMLElement>('[data-catalog-category]').forEach((card) => {
-				card.hidden = selected !== 'Усі послуги' && card.dataset.catalogCategory !== selected;
+
+			let visible = 0;
+			cards.forEach((card) => {
+				const match = selected === 'Усі послуги' || card.dataset.catalogCategory === selected;
+				card.hidden = !match;
+				if (match) visible++;
 			});
-			document.querySelector('#catalog-heading')!.textContent = selected!;
+
+			if (heading) heading.textContent = selected;
+			if (countEl) {
+				countEl.textContent =
+					visible === 1 ? '1 напрям' : visible < 5 ? `${visible} напрями` : `${visible} напрямів`;
+			}
 		}),
 	);
 </script>

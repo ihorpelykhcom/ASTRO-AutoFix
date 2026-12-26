@@ -1,0 +1,48 @@
+---
+import { CalendarDays } from 'lucide-react';
+import Button from '../ui/Button.astro';
+import MetricStrip from '../ui/MetricStrip.astro';
+import { heroMetrics } from '../../data/home';
+import { site } from '../../data';
+---
+
+<section class="relative isolate flex min-h-[84svh] lg:min-h-[86svh] flex-col justify-between overflow-hidden rounded-b-[32px] bg-[#0f172a] sm:rounded-b-[40px]">
+	<img
+		class="absolute inset-0 -z-20 h-full w-full object-cover object-[68%_center]"
+		src="/images/hero.jpg"
+		alt="Автомобіль у ремонтному боксі AutoFix у Львові"
+		fetchpriority="high"
+	/>
+	<div class="pointer-events-none absolute inset-0 -z-10 bg-[#0f172a]/60" aria-hidden="true" />
+
+	<div class="mx-auto my-auto flex w-full max-w-[1520px] flex-col justify-center px-4 pb-6 pt-28 sm:px-6 sm:pb-8 sm:pt-32 lg:px-8 lg:pt-28">
+		<div class="max-w-2xl">
+			<h1 class="hero-animate-1 text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-5xl lg:text-[3.5rem]">
+				Сучасний автосервіс у Львові з фіксованим кошторисом
+			</h1>
+
+			<p class="hero-animate-2 mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
+				Комп’ютерна діагностика, планове ТО за 45 хвилин, ремонт ходової, гальм і двигунів без
+				нав’язаних робіт. Узгоджуємо ціну до старту ремонту, надсилаємо відеозвіт у месенджер і
+				надаємо письмову гарантію 12 місяців.
+			</p>
+
+			<div class="hero-animate-3 mt-8 flex flex-wrap items-center gap-3.5">
+				<Button size="lg" href="/booking/">
+					<CalendarDays size={19} />
+					<span>Записатися на сервіс</span>
+				</Button>
+				<Button variant="white" size="lg" href="/prices/">
+					<span>Переглянути ціни</span>
+				</Button>
+			</div>
+
+			<p class="hero-animate-3 mt-7 text-sm font-medium text-slate-300">
+				м. Львів, вул. Городоцька, 224 · Пн–Сб 08:30–19:30, Нд 09:00–16:00 · Рейтинг {site.rating} /
+				5.0 ({site.reviewsCount} відгуків)
+			</p>
+		</div>
+	</div>
+
+	<MetricStrip items={heroMetrics} class="relative z-10 pb-6 pt-0 sm:pb-8" />
+</section>
